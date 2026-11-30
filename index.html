@@ -118,9 +118,9 @@
 .mb-menu-link{color:#efe4f5!important}
 .header-mb .mb-menu{background:#6f2c90}
 /* info list next to statue */
-.olympad_2_1>.pad_flex:not(.pad_flex_last){align-items:flex-start;margin:0;padding:24px 0;border-bottom:1px solid rgba(111,44,144,.16)}
+.olympad_2_1>.pad_flex{align-items:flex-start;margin:0;padding:24px 0;border-bottom:1px solid rgba(111,44,144,.16)}
 .olympad_2_1>.pad_flex:first-child{padding-top:0}
-.olympad_2_1>.pad_flex:nth-last-child(2){border-bottom:0}
+.olympad_2_1>.pad_flex:last-child{border-bottom:0}
 .olympad_2_1 .pad_flex>span{flex:0 0 64px;max-width:64px;margin-right:24px;padding-top:4px}
 .olympad_2_1 .pad_flex>span img{max-width:52px;height:auto;filter:brightness(0) saturate(100%) invert(20%) sepia(43%) saturate(2949%) hue-rotate(262deg) brightness(88%) contrast(92%)}
 .olympad_2_1 .font-24{color:#2a1638;line-height:1.2;margin:0}
@@ -131,14 +131,13 @@
 .jpo-divisions strong{color:#6f2c90;font-weight:700;font-size:18px}
 .jpo-divisions span{font-size:15px;color:#3b2c47}
 .olympad_2_1 .jpo-note{margin-top:14px;font-size:16px;color:#4a3a57}
-.pad_flex_last.jpo-rules{width:auto;align-items:center;margin-top:32px;padding:16px 34px 16px 16px;border-radius:999px;background:#f4cd2a;box-shadow:0 10px 24px -8px rgba(74,24,110,.45),0 2px 4px rgba(74,24,110,.15);text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1),background-color .3s}
-.pad_flex_last.jpo-rules:hover{background:#ffd93d;transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(74,24,110,.5),0 3px 6px rgba(74,24,110,.18)}
-.pad_flex_last.jpo-rules:active{transform:translateY(0)}
-.pad_flex_last.jpo-rules:focus-visible{outline:3px solid #6f2c90;outline-offset:4px}
-.jpo-rules>span{flex:0 0 52px!important;max-width:52px!important;width:52px;height:52px;margin-right:16px!important;padding:0!important;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#6f2c90}
-.jpo-rules .jpo-rules-title{font-size:21px!important;font-weight:700!important;line-height:1.2;margin:0;color:#4a1872!important}
-.jpo-rules .jpo-rules-sub{font-size:15px!important;margin:3px 0 0;color:#5e3a78!important}
-@media (max-width:575px){.olympad_2_1 .pad_flex:not(.jpo-rules)>span{flex:0 0 40px;max-width:40px;margin-right:14px}.olympad_2_1 .pad_flex>span img{max-width:36px}.jpo-divisions li{flex:1 1 140px}}
+.rules-callout{display:flex;justify-content:center;margin-bottom:32px}
+.jpo-rules{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:12px 20px 12px 12px;border-radius:999px;background:#f4cd2a;color:#4a1872;font-size:clamp(16px,2vw,21px);font-weight:700;line-height:1.2;text-decoration:none;box-shadow:0 10px 24px -8px rgba(74,24,110,.45)}
+.jpo-rules:hover{background:#ffd93d;color:#4a1872;text-decoration:none}
+.jpo-rules:focus-visible,.hero_rules:focus-visible{outline:3px solid #6f2c90;outline-offset:4px}
+.jpo-rules-icon{flex:0 0 48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#6f2c90}
+.hero_rules{display:inline-flex;align-items:center;min-height:44px;color:#4a1872;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:575px){.olympad_2_1 .pad_flex>span{flex:0 0 40px;max-width:40px;margin-right:14px}.olympad_2_1 .pad_flex>span img{max-width:36px}.jpo-divisions li{flex:1 1 140px}}
 .award_1 .aw_cert{display:block;width:96px;height:auto;margin:0 auto}
 .aw_note{margin:10px 0 0 22px;font-size:15px;line-height:1.5;color:#6b5a78;font-style:italic}
 .award_table th:nth-child(2){width:auto}.award_table th:first-child{width:340px}.award_1 p:last-child{white-space:nowrap}
@@ -508,6 +507,7 @@
                                 <div class="hero_signup">
                                     <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span>Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
                                     <p>Đăng ký từ <time datetime="2026-12-22">22/12/2026</time> đến <time datetime="2027-02-15">15/02/2027</time>.</p>
+                                    <a class="hero_rules" href="https://drive.google.com/drive/folders/1QvDaSAkrxLODpAQdAOQNBeNtfOADXOfT?usp=sharing" target="_blank" rel="noopener">Xem thể lệ JPO 2027</a>
                                 </div>
                                 <div class="desc_pad font-18 font-inter text-justify mgt-30">
                                     <p>Cuộc thi <strong>Junior Philosophy Olympiad </strong> là sân chơi tiếng Anh về các chủ đề triết học dành cho học sinh từ lớp 4 đến lớp 9 trong và ngoài nước do Trường PTLC Olympia tổ chức.</p>
@@ -534,6 +534,12 @@
             <div class="flex-center-center mgb-30">
                                     <h2 id="thong-tin" class="jpo-section-title title_olympad inflex-center-center font-ringbearer" tabindex="-1"><img src="the-le-cuoc-thi.png" alt="Thể lệ cuộc thi"></h2>
                             </div>
+            <div class="rules-callout">
+                <a class="jpo-rules" href="https://drive.google.com/drive/folders/1QvDaSAkrxLODpAQdAOQNBeNtfOADXOfT?usp=sharing" target="_blank" rel="noopener">
+                    <span class="jpo-rules-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+                    <span>Xem chi tiết thể lệ JPO 2027</span>
+                </a>
+            </div>
             <div class="row">
                 <div class="col-md-4">
                     <div class="pad_cover"><img src="philo-2-locke.png" width="1000" height="1000" alt="Tượng John Locke của Richard Westmacott"><!-- Photo: Ethan Doyle White, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Westmacott%27s_Statue_of_John_Locke_in_UCL_Main_Building.jpg (background removed, text added) --></div>
@@ -578,7 +584,6 @@
                                 </div>
                             </div>
                         </div>
-                        <a href="https://drive.google.com/drive/folders/1QvDaSAkrxLODpAQdAOQNBeNtfOADXOfT?usp=sharing" class="pad_flex pad_flex_last jpo-rules" target="_blank" rel="noopener"><span><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><p class="jpo-rules-title">Xem chi tiết thể lệ JPO</p></div></a>
                     </div>
                 </div>
             </div>
