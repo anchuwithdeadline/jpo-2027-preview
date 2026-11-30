@@ -101,6 +101,7 @@
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://theolympiaschools.edu.vn"},{"@type":"ListItem","position":2,"name":"Junior Philosophy Olympiad","item":"https://theolympiaschools.edu.vn/junior-philosophy-olympiad"}]}</script>
 
     
+<script>document.documentElement.classList.add("jpo-js");</script>
 <style id="jpo-nav">
 /* JPO in-page nav */
 .header-pc .header-container-fluid{align-items:center;min-height:90px;padding-inline:clamp(20px,2vw,40px);gap:24px}
@@ -207,11 +208,9 @@
     .olympad_2{--skyline-overlap:9.3vw;margin-top:calc(-1 * var(--skyline-overlap));padding-top:calc(40px + var(--skyline-overlap))}
 }
 .time_pad{padding-bottom:120px}
-.time_pad_item.registration_card{padding-top:16px}
 .time_pad_item .registration_dates{font-size:clamp(18px, 5vw, 24px);line-height:1.15}
 .time_pad_item .registration_deadlines{margin-top:6px;font-size:16px;line-height:1.25}
 .time_pad_item time{white-space:nowrap}
-@media (max-width:479px){.time_pad_item.registration_card{padding-inline:12px 28px}}
 @media screen and (max-width:1200px){.time_pad{padding-bottom:60px}}
 .olympad_3_content .olympad_3_item p{display:block;overflow:visible;line-height:1.35;text-align:center;text-wrap:pretty}
 @media (min-width:1300px){
@@ -229,6 +228,40 @@
     .olympad_3_content .olympad_3_item{position:static;width:100%;padding:20px 0;border-radius:0;color:#2a1638}
     .olympad_3_content .olympad_3_item + .olympad_3_item{border-top:1px solid rgba(111,44,144,.18)}
     .olympad_3_content .olympad_3_item h5,.olympad_3_content .olympad_3_item p{text-align:left}
+}
+/* JPO launch polish */
+.header-mb .mb-menu{border:0}
+.header-mb .mb-menu:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+#mb-menu-container[hidden]{display:none!important}
+#mb-menu-container:not([hidden]){display:block;transform:none}
+#mb-menu-container:not([hidden]) .mb-menu-item-box{opacity:1;transform:none}
+.jpo-section-title{margin:0}
+.ipo_title h1{color:#613900}
+.hero_signup{display:none}
+.jpo-js :is(.olympad_3,.olympad_4,.olympad_5):not([data-art-ready]){background-image:none}
+@media (max-width:1200px){
+    .hero_signup{display:block;margin:0 0 20px}
+    .hero_signup p{margin-top:8px;color:#2a1638;font-size:16px;line-height:1.4}
+    .ipo .desc_pad,.pad_6_content .text-justify{text-align:left}
+}
+@media (1199px <= width < 1300px){
+    .main_olympad .olym_container{padding-inline:15px}
+    .vong{margin-inline:0}
+    .pad_6_abs{display:none}
+}
+.time_pad_item{
+    display:flex;flex-direction:column;justify-content:center;
+    height:auto;min-height:171px;padding:14px 60px 62px 30px;
+    background-size:100% 100%;
+}
+.time_pad_item h4{margin:0;line-height:1.15}
+.time_pad_item p{margin:8px 0 0;line-height:1.3}
+.time_pad_item p:not(.registration_deadlines){text-wrap:balance}
+@media (max-width:479px){
+    .time_pad_item{padding-inline:16px 44px}
+    .time_pad_item:first-child{padding-inline:8px 32px}
+    .time_pad_item .font-34{font-size:clamp(23px,6.6vw,29px)}
+    .time_pad_item p{font-size:16px}
 }
 ::selection{background:#6f2c90;color:#fff}
 </style>
@@ -268,7 +301,7 @@
                             </a>
                         </div>
                         <!--===========HEADER=========-->
-                        <div class="header-menu">
+                        <div class="header-menu" role="navigation" aria-label="Điều hướng chính">
                             <ul class="menu-list">
 <li class="menu-item"><a href="#gioi-thieu" class="menu_link">Giới thiệu</a></li>
 <li class="menu-item"><a href="#thong-tin" class="menu_link">Thể lệ cuộc thi</a></li>
@@ -312,19 +345,19 @@
                             <div class="mb-search">
                                 <img src="https://theolympiaschools.edu.vn/olympia/images/mb-header-search.svg" alt="">
                             </div>
-<div class="mb-menu" id="mb-menu-collapse">
+<button type="button" class="mb-menu" id="mb-menu-collapse" aria-label="Menu điều hướng" aria-controls="mb-menu-container" aria-expanded="false">
                                 <img src="https://theolympiaschools.edu.vn/olympia/images/mb-header-menu.svg" alt="">
-                            </div>
+                            </button>
                         </div>
                     </div>
-                    <div class="mb-menu-container" id="mb-menu-container">
+                    <div class="mb-menu-container" id="mb-menu-container" role="navigation" aria-label="Điều hướng trên thiết bị di động" hidden>
                         <div class="mb-menu-content">
                             <div class="sub-btn-close">
                                 <button id="btn-back" class="btn-back">
                                     <img src="https://theolympiaschools.edu.vn/olympia/images/button-1-3.svg" alt="">
                                 </button>
                                 <span class="text-uppercase label-menu-sub"></span><span class="label-menu" hidden></span>
-                                <button id="btn-close">
+                                <button type="button" id="btn-close" aria-label="Đóng menu">
                                     <img src="https://theolympiaschools.edu.vn/olympia/images/btn-close.svg" alt="">
                                 </button>
                             </div>
@@ -421,7 +454,7 @@
 
 <style>#footer {display: none}</style>
 <main class="font-avenir main_new main_olympad">
-    <section id="gioi-thieu" class="olympad_1 relative">
+    <section id="gioi-thieu" class="olympad_1 relative" tabindex="-1">
         <div class="olympad_1_abs absolute">
             <div class="olym_container">
                 <div class="organ">
@@ -470,6 +503,10 @@
                                     <h2 class="font-ringbearer">JPO <span class="font-quangnam">2027</span></h2>
                                     <span class="font-quangnam">John Locke & NextGen</span>
                                 </div>
+                                <div class="hero_signup">
+                                    <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span>Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+                                    <p>Đăng ký từ <time datetime="2026-12-22">22/12/2026</time> đến <time datetime="2027-02-15">15/02/2027</time>.</p>
+                                </div>
                                 <div class="desc_pad font-18 font-inter text-justify mgt-30">
                                     <p>Cuộc thi <strong>Junior Philosophy Olympiad </strong> là sân chơi tiếng Anh về các chủ đề triết học dành cho học sinh từ lớp 4 đến lớp 9 trong và ngoài nước do Trường PTLC Olympia tổ chức.</p>
                                     <p>Chủ đề cuộc thi năm 2027 là “John Locke &amp; Thế hệ mới”. Thí sinh sẽ khám phá và đào sâu những tư tưởng cốt lõi của triết gia John Locke, đồng thời liên hệ với những câu hỏi và thách thức mà thế hệ trẻ đang đối mặt trong xã hội hiện đại. Cuộc thi tập trung vào những vấn đề nền tảng xoay quanh Tự do, Quyền con người, Bình đẳng, Giáo dục và Trách nhiệm xã hội, chẳng hạn như:</p>
@@ -493,11 +530,11 @@
     <section class="olympad_2">
         <div class="olym_container">
             <div class="flex-center-center mgb-30">
-                                    <span id="thong-tin" class="title_olympad inflex-center-center font-ringbearer"><img src="the-le-cuoc-thi.png" alt="Thể lệ cuộc thi"></span>
+                                    <h2 id="thong-tin" class="jpo-section-title title_olympad inflex-center-center font-ringbearer" tabindex="-1"><img src="the-le-cuoc-thi.png" alt="Thể lệ cuộc thi"></h2>
                             </div>
             <div class="row">
                 <div class="col-md-4">
-                    <div class="pad_cover"><img src="philo-2-locke.png" alt="Tượng John Locke của Richard Westmacott"><!-- Photo: Ethan Doyle White, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Westmacott%27s_Statue_of_John_Locke_in_UCL_Main_Building.jpg (background removed, text added) --></div>
+                    <div class="pad_cover"><img src="philo-2-locke.png" width="1000" height="1000" alt="Tượng John Locke của Richard Westmacott"><!-- Photo: Ethan Doyle White, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Westmacott%27s_Statue_of_John_Locke_in_UCL_Main_Building.jpg (background removed, text added) --></div>
                 </div>
                 <div class="col-md-8">
                     <div class="olympad_2_1">
@@ -544,7 +581,7 @@
                 </div>
             </div>
             <div class="flex-center-center mgt-60">
-                                    <span id="vong-thi" class="title_olympad inflex-center-center font-ringbearer"><img src="cac-vong-thi.png" alt="Các vòng thi"></span>
+                                    <h2 id="vong-thi" class="jpo-section-title title_olympad inflex-center-center font-ringbearer" tabindex="-1"><img src="cac-vong-thi.png" alt="Các vòng thi"></h2>
                             </div>
             <div class="vong">
                 <div class="round_stages">
@@ -556,7 +593,7 @@
                         <div class="round_text">
                             <p>Đội làm video <strong>90–180 giây</strong> để trả lời câu hỏi nhận được sau khi đăng ký.</p>
                             <p><strong>70%</strong> điểm từ ban giám khảo, <strong>30%</strong> từ bình chọn trên fanpage JPO.</p>
-                            <p><strong>10 đội có điểm cao nhất mỗi bảng</strong> được mời vào chung kết.</p>
+                            <p>Đây là vòng loại trực tiếp. <strong>Tối đa 24 đội xuất sắc nhất của mỗi bảng</strong> sẽ bước tiếp vào Vòng Chung kết.</p>
                         </div>
                     </section>
                     <section class="round_stage" aria-labelledby="jpo-final">
@@ -594,10 +631,10 @@
                 </div>
             </div>
             <div class="flex-center-center mgb-20 mgt-30">
-                                    <span id="timeline" class="title_olympad_nobd font-ringbearer"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/5_1.png" alt=""></span>
+                                    <h2 id="timeline" class="jpo-section-title title_olympad_nobd font-ringbearer" tabindex="-1"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/5_1.png" alt="Timeline cuộc thi"></h2>
                             </div>
             <div class="time_pad">
-                <div class="time_pad_item registration_card">
+                <div class="time_pad_item">
                     <h4 class="registration_dates text_violet font-ringbearer"><time datetime="2026-12-22">22/12/2026</time> – <time datetime="2027-02-15">15/02/2027</time></h4>
                     <p class="registration_deadlines"><strong>Thời gian đăng ký</strong><br>Đăng ký sớm đến <time datetime="2027-01-25">25/01/2027</time><br>Đăng ký muộn đến <time datetime="2027-02-15">15/02/2027</time></p>
                 </div>
@@ -626,16 +663,16 @@
     </section>
     <section class="olympad_3">
         <div class="flex-center-center mgb-60 mgt-60">
-                            <span id="loi-ich" class="title_olympad inflex-center-center text-uppercase font-ringbearer"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/3.png" alt=""></span>
+                            <h2 id="loi-ich" class="jpo-section-title title_olympad inflex-center-center text-uppercase font-ringbearer" tabindex="-1"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/3.png" alt="Học sinh nhận được gì"></h2>
                     </div>
         <div class="olym_container">
             <div class="olympad_3_relative relative">
-                <img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-15.png" alt="">
+                <img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-15.png" alt="">
                 <div class="olympad_3_abs">
-                    <span class="pad_1"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-11.png" alt=""> </span>
-                    <span class="pad_2"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-12.png" alt=""> </span>
-                    <span class="pad_3"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-13.png" alt=""> </span>
-                    <span class="pad_4"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-14.png" alt=""> </span>
+                    <span class="pad_1"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-11.png" alt=""> </span>
+                    <span class="pad_2"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-12.png" alt=""> </span>
+                    <span class="pad_3"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-13.png" alt=""> </span>
+                    <span class="pad_4"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-14.png" alt=""> </span>
                 </div>
                 <div class="olympad_3_content">
                     <div class="olympad_3_item olympad_3_item_1">
@@ -668,10 +705,10 @@
     <section class="olympad_4">
         <div class="olym_container">
             <div class="flex-center-center mgb-60 mgt-60">
-                                    <span id="giai-thuong" class="title_olympad inflex-center-center text-uppercase font-ringbearer"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/4.png" alt="Giải thưởng"></span>
+                                    <h2 id="giai-thuong" class="jpo-section-title title_olympad inflex-center-center text-uppercase font-ringbearer" tabindex="-1"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/4.png" alt="Giải thưởng"></h2>
                             </div>
             <div class="award_table relative">
-                <span class="aw_img"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-18.png" alt=""> </span>
+                <span class="aw_img"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-18.png" alt=""> </span>
                 <table>
                     <thead>
                     <tr>
@@ -683,7 +720,7 @@
                     <tr>
                         <td>
                             <div class="flex award_1">
-                                <span><img src="medal-gold.png" alt="Cúp vàng"> </span>
+                                <span><img loading="lazy" src="medal-gold.png" alt="Cúp vàng"> </span>
                                 <div>
                                     <p class="font-avo">01</p>
                                     <p>Giải Nhất</p>
@@ -702,7 +739,7 @@
                     <tr>
                         <td>
                             <div class="flex award_1">
-                                <span><img src="medal-silver.png" alt="Huy chương bạc"> </span>
+                                <span><img loading="lazy" src="medal-silver.png" alt="Huy chương bạc"> </span>
                                 <div>
                                     <p class="font-avo">01</p>
                                     <p>Giải Nhì</p>
@@ -722,7 +759,7 @@
                     <tr>
                         <td>
                             <div class="flex award_1">
-                                <span><img src="medal-bronze.png" alt="Huy chương đồng"> </span>
+                                <span><img loading="lazy" src="medal-bronze.png" alt="Huy chương đồng"> </span>
                                 <div>
                                     <p class="font-avo">03</p>
                                     <p>Giải Ba</p>
@@ -766,54 +803,54 @@
     <section class="olympad_5">
         <div class="olym_container">
             <div class="flex-center-center mgb-60 mgt-60">
-                                    <span id="ban-to-chuc" class="title_olympad inflex-center-center text-uppercase font-ringbearer"><img src="ban-to-chuc.png" alt="Ban tổ chức"></span>
+                                    <h2 id="ban-to-chuc" class="jpo-section-title title_olympad inflex-center-center text-uppercase font-ringbearer" tabindex="-1"><img loading="lazy" src="ban-to-chuc.png" alt="Ban tổ chức"></h2>
                             </div>
             <div class="olympad_slider relative">
                 <div class="swiper">
                     <div class="swiper-wrapper">
                         <div class="gv_item swiper-slide text-center">
-                            <div class="gv_avata"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-36.png" alt=""></div>
+                            <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-36.png" alt=""></div>
                             <h4 class="">Tiến sĩ Võ Thục Anh​</h4>
                             <p>Tiến sĩ Ngôn ngữ học Đại học Nottingham​</p>
                             <p>Trưởng Bộ môn tiếng Anh Trường Olympia​</p>
                         </div>
                         <div class="gv_item swiper-slide text-center">
-                            <div class="gv_avata"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-32.png" alt=""></div>
+                            <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-32.png" alt=""></div>
                             <h4 class="">Tiến sĩ Nguyễn Chí Hiếu​</h4>
                             <p>Tiến sĩ Kinh tế, Đại học Stanford​</p>
                             <p>Thạc sĩ Triết học &amp; Giáo dục, Đại học Columbia​​</p>
                             <p>CEO &amp; Co-founder, IEG Global​​</p>
                         </div>
                         <div class="gv_item gv_item_11 swiper-slide text-center">
-                            <div class="gv_avata"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/gv.jpg" alt=""></div>
+                            <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/gv.jpg" alt=""></div>
                             <h4 class="">Mr. Đỗ Hoàng Long</h4>
                             <p>Chuyên gia, cố vấn Tranh biện, Hùng biện (The Debaters, Trường Teen VTV7...). Giám đốc Học thuật &amp; Co-Founder, EdGage Education </p>
                             <p>Quản lý học thuật &amp; Đồng sáng lập, EdGage Education </p>
                         </div>
 
                         <div class="gv_item gv_item_11 swiper-slide text-center">
-                            <div class="gv_avata"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-441.png" alt=""></div>
+                            <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-441.png" alt=""></div>
                             <h4 class="">Mr. Chu Đức An</h4>
                             <p>CEO &amp; Co-Founder, Moji Debate Academy </p>
                             <p>Hai lần Quán quân Tranh biện Quốc gia (NSDC, VUDC) </p>
                             <p>Quán quân The Debaters VTV7 Mùa 1 </p>
                         </div>
                         <div class="gv_item gv_item_11 swiper-slide text-center">
-                            <div class="gv_avata"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/thuc-uyen.png" alt=""></div>
+                            <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/thuc-uyen.png" alt=""></div>
                             <h4 class="">Ms. Tôn Nguyễn Minh Uyên​</h4>
                             <p>Trợ lý giám đốc sản xuất, tổng đạo diễn các chương trình truyền hình giáo dục (The Debaters, Trường Teen VTV7...)​​</p>
                             <p>Trợ lý Giám đốc điều hành PTLC Olympia​​</p>
                         </div>
                         <div class="gv_item gv_item_11 swiper-slide text-center">
-                            <div class="gv_avata"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/hoai-thi.png" alt=""></div>
+                            <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/hoai-thi.png" alt=""></div>
                             <h4 class="">Ms. Phạm Thị Hoài Thu​</h4>
                             <p>Thạc sĩ Ngôn ngữ Anh - Đại học Ngoại ngữ, Đại học Quốc gia Hà Nội​​</p>
                             <p>Trợ lý Giám đốc điều hành PTLC Olympia​​</p>
                         </div>
                     </div>
                 </div>
-                <div class="swiper-button swiper-button-next"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/next.png"> </div>
-                <div class="swiper-button swiper-button-prev"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/prev.png"></div>
+                <div class="swiper-button swiper-button-next"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/next.png"> </div>
+                <div class="swiper-button swiper-button-prev"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/prev.png"></div>
                 <div class="swiper-pagination swiper-pagination-circle"></div>
             </div>
         </div>
@@ -823,10 +860,10 @@
             <div class="row">
                 <div class="col-md-7">
                     <div class="pad_6_cover relative">
-                        <img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-26.png" alt="">
+                        <img loading="lazy" src="olympia/images/jpo/img-26.webp" alt="">
                         <div class="pad_6_abs">
-                            <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-29.png" alt=""> </span>
-                            <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-30.png" alt=""> </span>
+                            <span><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-29.png" alt=""> </span>
+                            <span><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-30.png" alt=""> </span>
                         </div>
                     </div>
                 </div>
@@ -839,7 +876,7 @@
                             <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span>Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
                         </div>
                         <div class="pad_6_abs">
-                            <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-27.png" alt=""> </span>
+                            <span><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-27.png" alt=""> </span>
                         </div>
                     </div>
                 </div>
@@ -852,7 +889,7 @@
                 <div class="col-md-12 lgo_flex mgb-30">
                     <div class="lgo">
                         <div class="font-25 font-500 mgb-20">Đơn vị tổ chức</div>
-                        <div class="organ_logo"><a href="https://theolympiaschools.edu.vn/" title="" target="_blank"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/logo-1.png" alt=""></a></div>
+                        <div class="organ_logo"><a href="https://theolympiaschools.edu.vn/" title="" target="_blank"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/logo-1.png" alt=""></a></div>
                     </div>
 
 
@@ -897,7 +934,7 @@
                 <div class="font-25 font-500 mgb-20">Liên hệ</div>
                 <ul>
                     <li class="mgb-10"><a href="https://www.facebook.com/juniorphilosophyolympiad/" title="" class="text-white" target="_blank">Fanpage: Junior Philosophy Olympiad</a></li>
-                    <li><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-38.png" alt="" class="mgr-5"><a href="mailto:jpo@theolympiaschools.edu.vn" title="" class="text-white">jpo@theolympiaschools.edu.vn</a> </li>
+                    <li><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-38.png" alt="" class="mgr-5"><a href="mailto:jpo@theolympiaschools.edu.vn" title="" class="text-white">jpo@theolympiaschools.edu.vn</a> </li>
                 </ul>
             </div>
         </div>
@@ -1063,7 +1100,8 @@ document.addEventListener("click", function (e) {
   e.preventDefault(); e.stopImmediatePropagation();
   if (a.classList.contains("mb-menu-link")) { var b = document.getElementById("btn-close"); b && b.click(); }
   var h = (document.getElementById("header") || {}).offsetHeight || 0;
-  window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - h - 20, behavior: "smooth" });
+  el.focus({ preventScroll: true });
+  window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - h - 20, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   history.replaceState(null, "", "#" + el.id);
 }, true);
 </script>
@@ -1081,14 +1119,47 @@ document.addEventListener("click", function (e) {
 })();
 </script>
 <script>
-// mobile menu: site's animated opener never finishes here; plain open/close
-addEventListener("load", function () {
-  var btn = document.getElementById("mb-menu-collapse"), box = document.getElementById("mb-menu-container"), x = document.getElementById("btn-close");
-  if (!btn || !box) return;
-  btn.onclick = function () {
-    box.style.transform = "none"; box.style.display = "block";
-    box.querySelectorAll(".mb-menu-item-box").forEach(function (i) { i.style.opacity = 1; i.style.transform = "none"; });
-  };
-  if (x) x.onclick = function () { box.style.display = "none"; };
-});
+(function () {
+  var trigger = document.getElementById('mb-menu-collapse');
+  var menu = document.getElementById('mb-menu-container');
+  var close = document.getElementById('btn-close');
+
+  function setMenuOpen(open) {
+    menu.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    (open ? close : trigger).focus();
+  }
+
+  trigger.addEventListener('click', function (event) {
+    event.stopImmediatePropagation();
+    setMenuOpen(menu.hidden);
+  }, true);
+  close.addEventListener('click', function (event) {
+    event.stopImmediatePropagation();
+    setMenuOpen(false);
+  }, true);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !menu.hidden) {
+      event.preventDefault();
+      setMenuOpen(false);
+    }
+  });
+  menu.querySelectorAll('a[target="_blank"]').forEach(function (link) {
+    link.addEventListener('click', function () { setMenuOpen(false); });
+  });
+
+  var sections = document.querySelectorAll('.olympad_3, .olympad_4, .olympad_5');
+  if (!('IntersectionObserver' in window)) {
+    sections.forEach(function (section) { section.dataset.artReady = ''; });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.dataset.artReady = '';
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '600px 0px' });
+  sections.forEach(function (section) { observer.observe(section); });
+})();
 </script>
