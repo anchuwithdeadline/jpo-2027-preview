@@ -123,8 +123,8 @@
 .olympad_2_1>.pad_flex:last-child{border-bottom:0}
 @media (min-width:992px){
     .olympad_2_1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-    .olympad_2_1>.pad_flex:first-child{grid-column:1/-1}
-    .olympad_2_1>.pad_flex:nth-child(n+2){padding-bottom:0;border-bottom:0}
+    .olympad_2_1>.pad_flex:not(:last-child){padding-top:0;border-bottom:0}
+    .olympad_2_1>.pad_flex:last-child{grid-column:1/-1;padding-bottom:0;border-top:1px solid rgba(111,44,144,.16)}
 }
 @media (max-width:991px){.olympad_2_1>.pad_flex:nth-child(n+2){padding-block:16px}}
 .olympad_2_1 .pad_flex>span{flex:0 0 64px;max-width:64px;margin-right:24px;padding-top:4px}
@@ -312,7 +312,6 @@
                             <ul class="menu-list">
 <li class="menu-item"><a href="#gioi-thieu" class="menu_link">Giới thiệu</a></li>
 <li class="menu-item"><a href="#thong-tin" class="menu_link">Thể lệ cuộc thi</a></li>
-<li class="menu-item"><a href="#vong-thi" class="menu_link">Các vòng thi</a></li>
 <li class="menu-item"><a href="#timeline" class="menu_link">Timeline</a></li>
 <li class="menu-item"><a href="#loi-ich" class="menu_link">Học sinh nhận được gì</a></li>
 <li class="menu-item"><a href="#giai-thuong" class="menu_link">Giải thưởng</a></li>
@@ -372,7 +371,6 @@
                                 <ul class="mb-menu-list">
 <li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#gioi-thieu">Giới thiệu</a></div></li>
 <li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#thong-tin">Thể lệ cuộc thi</a></div></li>
-<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#vong-thi">Các vòng thi</a></div></li>
 <li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#timeline">Timeline</a></div></li>
 <li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#loi-ich">Học sinh nhận được gì</a></div></li>
 <li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#giai-thuong">Giải thưởng</a></div></li>
@@ -553,17 +551,6 @@
                 <div class="col-md-8">
                     <div class="olympad_2_1">
                         <div class="pad_flex">
-                            <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/icon-1.png" alt=""> </span>
-                            <div>
-                                <p class="font-weight-bold font-24">Đối tượng</p>
-                                <div class="p_top10 font-18">
-                                    <p>Học sinh đăng ký thi theo đội và tranh tài ở 2 bảng:</p>
-                                    <ul class="jpo-divisions"><li><strong>Bảng Griffin</strong><span>Lớp 4 – 6</span></li><li><strong>Bảng Olympia</strong><span>Lớp 7 – 9</span></li></ul>
-                                    <p class="jpo-note">Mỗi đội gồm 3 thành viên, không bắt buộc học cùng trường hay cùng tuổi; tuổi của các thành viên cần nằm trong độ tuổi của bảng thi đấu.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="pad_flex">
                             <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/icon-2.png" alt="" width="46px"> </span>
                             <div>
                                 <p class="font-weight-bold font-24">Khu vực</p>
@@ -578,6 +565,17 @@
                                 <p class="font-weight-bold font-24">Chủ đề 2027</p>
                                 <div class="p_top10 font-18">
                                     <p>Triết học John Locke</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pad_flex">
+                            <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/icon-1.png" alt=""> </span>
+                            <div>
+                                <p class="font-weight-bold font-24">Đối tượng</p>
+                                <div class="p_top10 font-18">
+                                    <p>Học sinh đăng ký thi theo đội và tranh tài ở 2 bảng:</p>
+                                    <ul class="jpo-divisions"><li><strong>Bảng Griffin</strong><span>Lớp 4 – 6</span></li><li><strong>Bảng Olympia</strong><span>Lớp 7 – 9</span></li></ul>
+                                    <p class="jpo-note">Mỗi đội gồm 3 thành viên, không bắt buộc học cùng trường hay cùng tuổi; tuổi của các thành viên cần nằm trong độ tuổi của bảng thi đấu.</p>
                                 </div>
                             </div>
                         </div>
