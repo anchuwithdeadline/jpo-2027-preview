@@ -143,10 +143,22 @@
 .jpo-rules:focus-visible,.hero_rules:focus-visible{outline:3px solid #6f2c90;outline-offset:4px}
 .jpo-rules-icon{flex:0 0 48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#6f2c90}
 .hero_rules{display:inline-flex;align-items:center;min-height:44px;color:#4a1872;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:575px){.olympad_2_1 .pad_flex>span{flex:0 0 40px;max-width:40px;margin-right:14px}.olympad_2_1 .pad_flex>span img{max-width:36px}.jpo-divisions li{flex:1 1 140px}}
-.award_1 .aw_cert{display:block;width:96px;height:auto;margin:0 auto}
+@media (max-width:575px){
+    .olympad_2_1 .pad_flex>span{flex:0 0 40px;max-width:40px;margin-right:14px}
+    .olympad_2_1 .pad_flex>span img{max-width:36px}
+    .jpo-divisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .jpo-divisions li{padding:8px 6px}
+    .jpo-divisions strong{font-size:clamp(14px,4vw,17px);white-space:nowrap}
+}
+.award_1 .aw_cert{display:block;width:100%;max-width:96px;height:auto;margin:0 auto}
 .aw_note{margin:10px 0 0 22px;font-size:15px;line-height:1.5;color:#6b5a78;font-style:italic}
-.award_table th:nth-child(2){width:auto}.award_table th:first-child{width:340px}.award_1 p:last-child{white-space:nowrap}
+.award_table{overflow:visible}
+.award_table table{width:100%;table-layout:fixed}
+.award_table>.aw_img{right:0}
+.award_table th:nth-child(2){width:auto}
+.award_table th:first-child{width:clamp(190px,28%,340px)}
+.aw_grade,.award_1 p:last-child{white-space:nowrap}
+@media (768px <= width <= 1024px){.award_table th,.award_table td{padding-inline:16px}}
 .award_table td:nth-child(2) .pad_list_circle li{margin-bottom:12px}
 /* awards: phone layout = one card per prize level */
 @media (max-width:767px){
@@ -175,7 +187,11 @@
 .aw_cash strong{font-family:"Avenir Next",Inter,sans-serif;font-size:34px;font-weight:700;color:#6f2c90;letter-spacing:-.01em}
 .aw_cash span{font-size:16px;font-weight:500;color:#5e3a78}
 .award_table td .pad_list_circle li:before{background:#6f2c90}
-@media (max-width:767px){.aw_cash strong{font-size:28px}}
+@media (max-width:991px){
+    .aw_cash{column-gap:6px}
+    .aw_cash strong{font-size:clamp(17px,5.3vw,26px);white-space:nowrap}
+    .aw_cash span{font-size:clamp(12px,3.4vw,16px);white-space:nowrap}
+}
 .aw_note{font-style:normal!important}
 .aw_cta{display:flex;justify-content:center;margin-top:40px;position:relative;z-index:2}
 .jpo-cta{display:inline-flex;align-items:center;justify-content:center;gap:16px;max-width:100%;text-align:center;padding:12px 12px 12px 32px;border-radius:999px;background:#6f2c90;color:#fff;font-family:"Avenir Next",Inter,sans-serif;font-size:20px;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -10px rgba(74,24,110,.6);transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .3s}
@@ -715,7 +731,7 @@
                     <thead>
                     <tr>
                         <th scope="col"><span class="font-600">Giải thưởng</span> </th>
-                        <th scope="col"><span class="font-600">Phần thưởng cho mỗi bảng</span>Áp dụng như nhau cho Bảng Olympia (lớp 7 – 9) và Bảng Griffin (lớp 4 – 6)</th>
+                        <th scope="col"><span class="font-600">Phần thưởng cho mỗi bảng</span>Áp dụng như nhau cho Bảng Olympia <span class="aw_grade">(lớp 7–9)</span> và Bảng Griffin <span class="aw_grade">(lớp 4–6)</span></th>
                     </tr>
                     </thead>
                     <tbody>
