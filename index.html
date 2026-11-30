@@ -172,8 +172,8 @@
 @media (max-width:767px){.aw_cash strong{font-size:28px}}
 .aw_note{font-style:normal!important}
 .aw_cta{display:flex;justify-content:center;margin-top:40px;position:relative;z-index:2}
-.jpo-cta{display:inline-flex;align-items:center;gap:16px;padding:12px 12px 12px 32px;border-radius:999px;background:#6f2c90;color:#fff;font-family:"Avenir Next",Inter,sans-serif;font-size:20px;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -10px rgba(74,24,110,.6);transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .3s}
-.jpo-cta i{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#f4cd2a;color:#4a1872;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.jpo-cta{display:inline-flex;align-items:center;justify-content:center;gap:16px;max-width:100%;text-align:center;padding:12px 12px 12px 32px;border-radius:999px;background:#6f2c90;color:#fff;font-family:"Avenir Next",Inter,sans-serif;font-size:20px;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -10px rgba(74,24,110,.6);transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .3s}
+.jpo-cta i{display:flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#f4cd2a;color:#4a1872;transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .jpo-cta:hover{color:#fff;background:#5a2276;transform:translateY(-2px);text-decoration:none}
 .jpo-cta:hover i{transform:translateX(3px)}
 .jpo-cta:focus-visible{outline:3px solid #4a1872;outline-offset:4px}
@@ -213,6 +213,14 @@
 .time_pad_item time{white-space:nowrap}
 @media (max-width:479px){.time_pad_item.registration_card{padding-inline:12px 28px}}
 @media screen and (max-width:1200px){.time_pad{padding-bottom:60px}}
+.olympad_3_content .olympad_3_item p{display:block;overflow:visible;line-height:1.35;text-align:center;text-wrap:pretty}
+@media (width < 1300px){
+    .olympad_3{min-height:unset;padding-bottom:60px}
+    .olympad_3_relative > img,.olympad_3_abs{display:none}
+    .olympad_3_content .olympad_3_item{position:static;width:100%;padding:20px 0;border-radius:0;color:#2a1638}
+    .olympad_3_content .olympad_3_item + .olympad_3_item{border-top:1px solid rgba(111,44,144,.18)}
+    .olympad_3_content .olympad_3_item h5,.olympad_3_content .olympad_3_item p{text-align:left}
+}
 ::selection{background:#6f2c90;color:#fff}
 </style>
 </head>
@@ -622,29 +630,29 @@
                 </div>
                 <div class="olympad_3_content">
                     <div class="olympad_3_item olympad_3_item_1">
-                        <h5 class="font-600 font-18 text-center">Thử thách kiến thức và tài năng nhạy bén</h5>
-                        <p class="text-justify">Thử tài nhạy bén và hiểu biết học thuật sâu rộng tại các vòng thi vừa đòi hỏi sự nhanh nhẹn, vừa yêu cầu vốn kiến thức đa dạng chủ đề để đáp ứng khát khao học hỏi, khám phá những chủ đề sâu sắc, nhân văn, đậm tính triết học.</p>
+                        <h5 class="font-600 font-18 text-center">Thử thách kiến thức và sự nhạy bén</h5>
+                        <p>Vận dụng kiến thức về nhiều chủ đề và rèn khả năng ứng biến qua các câu hỏi triết học.</p>
                     </div>
                     <div class="olympad_3_item olympad_3_item_2">
                         <h5 class="font-600 font-18 text-center">Bồi đắp tư duy triết học</h5>
-                        <p class="text-justify">Hằng năm, học sinh sẽ đồng hành cùng cuộc thi trong hành trình triết học của mình để bồi đắp những tư duy triết học, hình thành nhân sinh quan, thế giới quan và hệ giá trị vững vàng cho bản thân trong học tập và cuộc sống.</p>
+                        <p>Hình thành nhân sinh quan, thế giới quan và hệ giá trị để định hướng việc học và cuộc sống.</p>
                     </div>
                     <div class="olympad_3_item olympad_3_item_3">
-                        <h5 class="font-600 font-18 text-center">Giải thưởng giá trị</h5>
-                        <p class="text-justify">Giải thưởng học bổng và các món quà giá trị.</p>
+                        <h5 class="font-600 font-18 text-center">Giải thưởng</h5>
+                        <p>Học bổng và quà tặng.</p>
                     </div>
                     <div class="olympad_3_item olympad_3_item_4">
                         <h5 class="font-600 font-18 text-center">Trau dồi năng lực ngoại ngữ</h5>
-                        <p class="text-justify">Phát triển và trau dồi kỹ năng sử dụng ngôn ngữ tiếng Anh nhân văn, học thuật của học sinh.</p>
+                        <p>Thực hành tiếng Anh qua các hoạt động học thuật và thảo luận triết học.</p>
                     </div>
                     <div class="olympad_3_item olympad_3_item_5">
                         <h5 class="font-600 font-18 text-center">Rèn luyện và phát triển bản thân</h5>
-                        <p class="text-justify">Rèn luyện kỹ năng làm việc nhóm, tư duy phản biện, nuôi dưỡng năng lực phản tư.</p>
+                        <p>Rèn kỹ năng làm việc nhóm, tư duy phản biện và khả năng phản tư.</p>
                     </div>
                 </div>
             </div>
             <div class="flex-center-center mgt-60">
-                <a href="https://forms.gle/wrKP1PEw4HW5oWV46" title="" target="_blank" class="join_pad inflex-center-center"><span>Đăng ký tham dự JPO 2027 ngay</span><span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-16.png" alt=""> </span></a>
+                <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span>Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
             </div>
         </div>
     </section>
@@ -819,7 +827,7 @@
                             Không chỉ là sân chơi ngoại ngữ dành cho các nhà triết học nhí với chủ đề sâu sắc và nhân văn, Cuộc thi Junior Philosophy Olympiad (JPO) còn là cơ hội để học sinh trau dồi tư duy phản biện, năng lực phản tư, khả năng nghiên cứu, đồng thời hình thành nhân sinh quan bền vững và nhân văn của một công dân toàn cầu về những chủ đề vừa gần gũi với các bạn học sinh, vừa chạm đến chiều sâu của tri thức, bản ngã và đạo đức. Điều này giúp các học sinh phát triển nhân sinh quan và hệ giá trị của bản thân trong hành trình học tập trọn đời và phát triển bản thân.​
                         </div>
                         <div class="flex-center-center mgt-60">
-                            <a href="https://forms.gle/wrKP1PEw4HW5oWV46" title="" class="join_pad inflex-center-center" target="_blank"><span>Đăng ký tham dự JPO 2027 ngay</span><span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-16.png" alt=""> </span></a>
+                            <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span>Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
                         </div>
                         <div class="pad_6_abs">
                             <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-27.png" alt=""> </span>
