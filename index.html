@@ -121,6 +121,12 @@
 .olympad_2_1>.pad_flex{align-items:flex-start;margin:0;padding:24px 0;border-bottom:1px solid rgba(111,44,144,.16)}
 .olympad_2_1>.pad_flex:first-child{padding-top:0}
 .olympad_2_1>.pad_flex:last-child{border-bottom:0}
+@media (min-width:992px){
+    .olympad_2_1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+    .olympad_2_1>.pad_flex:first-child{grid-column:1/-1}
+    .olympad_2_1>.pad_flex:nth-child(n+2){padding-bottom:0;border-bottom:0}
+}
+@media (max-width:991px){.olympad_2_1>.pad_flex:nth-child(n+2){padding-block:16px}}
 .olympad_2_1 .pad_flex>span{flex:0 0 64px;max-width:64px;margin-right:24px;padding-top:4px}
 .olympad_2_1 .pad_flex>span img{max-width:52px;height:auto;filter:brightness(0) saturate(100%) invert(20%) sepia(43%) saturate(2949%) hue-rotate(262deg) brightness(88%) contrast(92%)}
 .olympad_2_1 .font-24{color:#2a1638;line-height:1.2;margin:0}
