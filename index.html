@@ -204,9 +204,10 @@
     .round_stages{grid-template-columns:1fr 2fr 1fr;gap:24px}
     .round_stage+.round_stage{border-top:0;padding-top:0;border-inline-start:1px solid rgba(111,44,144,.24);padding-inline-start:24px}
 }
-@media screen and (min-width:1936px){
-    .olympad_2{--skyline-overlap:9.3vw;margin-top:calc(-1 * var(--skyline-overlap));padding-top:calc(40px + var(--skyline-overlap))}
-}
+.olympad_2{--skyline-overlap:max(196px,9.3vw);--skyline-content-offset:40px;margin-top:calc(-1 * var(--skyline-overlap));padding-top:calc(var(--skyline-content-offset) + var(--skyline-overlap))}
+@media (max-width:1200px){.olympad_2{--skyline-overlap:252px;--skyline-content-offset:68px}}
+@media (max-width:1023px){.olympad_2{--skyline-overlap:300px}}
+@media (max-width:767px){.olympad_2{--skyline-overlap:360px}}
 .time_pad{padding-bottom:120px}
 .time_pad_item .registration_dates{font-size:clamp(18px, 5vw, 24px);line-height:1.15}
 .time_pad_item .registration_deadlines{margin-top:6px;font-size:16px;line-height:1.25}
@@ -236,6 +237,7 @@
 #mb-menu-container:not([hidden]){display:block;transform:none}
 #mb-menu-container:not([hidden]) .mb-menu-item-box{opacity:1;transform:none}
 .jpo-section-title{margin:0}
+.pad_cover > img{height:auto}
 .ipo_title h1{color:#613900}
 .hero_signup{display:none}
 .jpo-js :is(.olympad_3,.olympad_4,.olympad_5):not([data-art-ready]){background-image:none}
