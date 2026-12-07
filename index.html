@@ -103,6 +103,17 @@
     
 <script>document.documentElement.classList.add("jpo-js");</script>
 <style id="jpo-nav">
+/* VI/EN toggle */
+.lang-toggle{display:inline-flex;gap:2px;padding:3px;border:1px solid #d9c7e6;border-radius:999px;background:#fff;cursor:pointer;font:600 13px/1 Inter,sans-serif}
+.lang-toggle span{padding:6px 9px;border-radius:999px;color:#4a3a57}
+html[lang=vi] .lang-toggle [lang=vi],html[lang=en] .lang-toggle [lang=en]{background:#6f2c90;color:#fff}
+.header-mb-menu{display:flex;align-items:center;gap:8px}
+.header-mb-logo{flex:1 1 auto;min-width:0;padding-right:10px}
+.header-mb-logo img{max-width:100%}
+.header-mb .lang-toggle{flex:none;font-size:12px}
+.header-mb .lang-toggle span{padding:5px 7px}
+html[lang=en] .jpo-section-title{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:clamp(56px,7vw,90px);padding:8px clamp(20px,4vw,60px);border-radius:clamp(10px,1.6vw,20px);background:#8525A5;color:#fff;font-size:clamp(26px,4vw,50px);line-height:1.1;text-align:center}
+html[lang=en] .round_label{margin-bottom:4px;font-size:16px;color:#2a1a33}
 /* JPO in-page nav */
 .header-pc .header-container-fluid{align-items:center;min-height:90px;padding-inline:clamp(20px,2vw,40px);gap:24px}
 .header-pc .header-menu{flex:1;justify-content:flex-end}
@@ -326,13 +337,14 @@
                         <!--===========HEADER=========-->
                         <div class="header-menu" role="navigation" aria-label="Điều hướng chính">
                             <ul class="menu-list">
-<li class="menu-item"><a href="#gioi-thieu" class="menu_link">Giới thiệu</a></li>
-<li class="menu-item"><a href="#thong-tin" class="menu_link">Thể lệ cuộc thi</a></li>
+<li class="menu-item"><a href="#gioi-thieu" class="menu_link" data-en="About">Giới thiệu</a></li>
+<li class="menu-item"><a href="#thong-tin" class="menu_link" data-en="Rules">Thể lệ cuộc thi</a></li>
 <li class="menu-item"><a href="#timeline" class="menu_link">Timeline</a></li>
-<li class="menu-item"><a href="#loi-ich" class="menu_link">Học sinh nhận được gì</a></li>
-<li class="menu-item"><a href="#giai-thuong" class="menu_link">Giải thưởng</a></li>
-<li class="menu-item"><a href="#ban-to-chuc" class="menu_link">Ban tổ chức</a></li>
-<li class="menu-item"><a href="https://forms.gle/wrKP1PEw4HW5oWV46" class="menu_link menu_cta" target="_blank" rel="noopener">Đăng ký</a></li>
+<li class="menu-item"><a href="#loi-ich" class="menu_link" data-en="Benefits">Học sinh nhận được gì</a></li>
+<li class="menu-item"><a href="#giai-thuong" class="menu_link" data-en="Prizes">Giải thưởng</a></li>
+<li class="menu-item"><a href="#ban-to-chuc" class="menu_link" data-en="Organizers">Ban tổ chức</a></li>
+<li class="menu-item"><a href="https://forms.gle/wrKP1PEw4HW5oWV46" class="menu_link menu_cta" data-en="Register" target="_blank" rel="noopener">Đăng ký</a></li>
+<li class="menu-item"><button type="button" class="lang-toggle" aria-label="Tiếng Việt / English"><span lang="vi">VI</span><span lang="en">EN</span></button></li>
 </ul>
 
 
@@ -367,6 +379,7 @@
                             <div class="mb-search">
                                 <img src="https://theolympiaschools.edu.vn/olympia/images/mb-header-search.svg" alt="">
                             </div>
+<button type="button" class="lang-toggle" aria-label="Tiếng Việt / English"><span lang="vi">VI</span><span lang="en">EN</span></button>
 <button type="button" class="mb-menu" id="mb-menu-collapse" aria-label="Menu điều hướng" aria-controls="mb-menu-container" aria-expanded="false">
                                 <img src="https://theolympiaschools.edu.vn/olympia/images/mb-header-menu.svg" alt="">
                             </button>
@@ -385,13 +398,13 @@
                             </div>
                             <div class="mb-menu-body">
                                 <ul class="mb-menu-list">
-<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#gioi-thieu">Giới thiệu</a></div></li>
-<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#thong-tin">Thể lệ cuộc thi</a></div></li>
+<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#gioi-thieu" data-en="About">Giới thiệu</a></div></li>
+<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#thong-tin" data-en="Rules">Thể lệ cuộc thi</a></div></li>
 <li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#timeline">Timeline</a></div></li>
-<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#loi-ich">Học sinh nhận được gì</a></div></li>
-<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#giai-thuong">Giải thưởng</a></div></li>
-<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#ban-to-chuc">Ban tổ chức</a></div></li>
-<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener">Đăng ký</a></div></li>
+<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#loi-ich" data-en="Benefits">Học sinh nhận được gì</a></div></li>
+<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#giai-thuong" data-en="Prizes">Giải thưởng</a></div></li>
+<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="#ban-to-chuc" data-en="Organizers">Ban tổ chức</a></div></li>
+<li class="mb-menu-item"><div class="mb-menu-item-box"><a class="mb-menu-link" href="https://forms.gle/wrKP1PEw4HW5oWV46" data-en="Register" target="_blank" rel="noopener">Đăng ký</a></div></li>
 </ul>
 
                                 <div class="mb-language">
@@ -482,7 +495,7 @@
                     <div class="row" style="flex-wrap: wrap">
                         <div class="col-md-12 lgo_flex">
                             <div class="lgo">
-                                <p>Đơn vị tổ chức</p>
+                                <p data-en="Organized by">Đơn vị tổ chức</p>
                                 <div class="organ_logo"><a href="https://theolympiaschools.edu.vn/" title="" target="_blank"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/logo-111.png" alt=""></a></div>
                             </div>
                             <div class="lgo">
@@ -525,19 +538,19 @@
                                     <span class="font-quangnam">John Locke & NextGen</span>
                                 </div>
                                 <div class="hero_signup">
-                                    <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span>Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-                                    <p>Đăng ký từ <time datetime="2026-12-22">22/12/2026</time> đến <time datetime="2027-02-15">15/02/2027</time>.</p>
-                                    <a class="hero_rules" href="https://drive.google.com/drive/folders/1QvDaSAkrxLODpAQdAOQNBeNtfOADXOfT?usp=sharing" target="_blank" rel="noopener">Xem thể lệ JPO 2027</a>
+                                    <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span data-en="Register for JPO 2027">Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+                                    <p data-en="Registration: &lt;time datetime=&#x27;2026-12-22&#x27;&gt;22/12/2026&lt;/time&gt; – &lt;time datetime=&#x27;2027-02-15&#x27;&gt;15/02/2027&lt;/time&gt;.">Đăng ký từ <time datetime="2026-12-22">22/12/2026</time> đến <time datetime="2027-02-15">15/02/2027</time>.</p>
+                                    <a class="hero_rules" data-en="View the JPO 2027 rules" href="https://drive.google.com/drive/folders/1QvDaSAkrxLODpAQdAOQNBeNtfOADXOfT?usp=sharing" target="_blank" rel="noopener">Xem thể lệ JPO 2027</a>
                                 </div>
                                 <div class="desc_pad font-18 font-inter text-justify mgt-30">
-                                    <p>Cuộc thi <strong>Junior Philosophy Olympiad </strong> là sân chơi tiếng Anh về các chủ đề triết học dành cho học sinh từ lớp 4 đến lớp 9 trong và ngoài nước do Trường PTLC Olympia tổ chức.</p>
-                                    <p>Chủ đề cuộc thi năm 2027 là “John Locke &amp; Thế hệ mới”. Thí sinh sẽ khám phá và đào sâu những tư tưởng cốt lõi của triết gia John Locke, đồng thời liên hệ với những câu hỏi và thách thức mà thế hệ trẻ đang đối mặt trong xã hội hiện đại. Cuộc thi tập trung vào những vấn đề nền tảng xoay quanh Tự do, Quyền con người, Bình đẳng, Giáo dục và Trách nhiệm xã hội, chẳng hạn như:</p>
+                                    <p data-en="The &lt;strong&gt;Junior Philosophy Olympiad&lt;/strong&gt; is an English-language philosophy competition for students in Grades 4 to 9 in Vietnam and abroad, organized by The Olympia Schools.">Cuộc thi <strong>Junior Philosophy Olympiad </strong> là sân chơi tiếng Anh về các chủ đề triết học dành cho học sinh từ lớp 4 đến lớp 9 trong và ngoài nước do Trường PTLC Olympia tổ chức.</p>
+                                    <p data-en="The 2027 theme is “John Locke &amp;amp; the New Generation”. Contestants explore the core ideas of philosopher John Locke and connect them to the questions and challenges young people face in today’s society. The competition focuses on foundational issues of Liberty, Human Rights, Equality, Education and Social Responsibility, such as:">Chủ đề cuộc thi năm 2027 là “John Locke &amp; Thế hệ mới”. Thí sinh sẽ khám phá và đào sâu những tư tưởng cốt lõi của triết gia John Locke, đồng thời liên hệ với những câu hỏi và thách thức mà thế hệ trẻ đang đối mặt trong xã hội hiện đại. Cuộc thi tập trung vào những vấn đề nền tảng xoay quanh Tự do, Quyền con người, Bình đẳng, Giáo dục và Trách nhiệm xã hội, chẳng hạn như:</p>
                                     <ul class="pad_list_circle">
-                                        <li>Con người sinh ra đã có những quyền gì, và vì sao những quyền ấy cần được bảo vệ?</li>
-                                        <li>Làm thế nào để cân bằng giữa quyền lợi cá nhân và lợi ích chung của cộng đồng?</li>
-                                        <li>Trong thời đại công nghệ và trí tuệ nhân tạo, quyền riêng tư và quyền tự do của con người cần được bảo vệ như thế nào?</li>
+                                        <li data-en="What rights are people born with, and why must those rights be protected?">Con người sinh ra đã có những quyền gì, và vì sao những quyền ấy cần được bảo vệ?</li>
+                                        <li data-en="How do we balance individual rights with the common good of the community?">Làm thế nào để cân bằng giữa quyền lợi cá nhân và lợi ích chung của cộng đồng?</li>
+                                        <li data-en="In an age of technology and artificial intelligence, how should privacy and human freedom be protected?">Trong thời đại công nghệ và trí tuệ nhân tạo, quyền riêng tư và quyền tự do của con người cần được bảo vệ như thế nào?</li>
                                     </ul>
-                                    <p>Thông qua việc khám phá tư tưởng của John Locke, thí sinh sẽ rèn luyện tư duy phản biện và khả năng lập luận logic, đồng thời vận dụng các giá trị của triết học Khai sáng để hiểu rõ hơn về tự do, quyền con người và trách nhiệm của bản thân trong xã hội hiện đại.</p>
+                                    <p data-en="By exploring Locke’s ideas, contestants build critical thinking and logical reasoning, and apply the values of Enlightenment philosophy to better understand freedom, human rights and their own responsibilities in today’s society.">Thông qua việc khám phá tư tưởng của John Locke, thí sinh sẽ rèn luyện tư duy phản biện và khả năng lập luận logic, đồng thời vận dụng các giá trị của triết học Khai sáng để hiểu rõ hơn về tự do, quyền con người và trách nhiệm của bản thân trong xã hội hiện đại.</p>
                                 </div>
                             </div>
                         </div>
@@ -552,12 +565,12 @@
     <section class="olympad_2">
         <div class="olym_container">
             <div class="flex-center-center mgb-30">
-                                    <h2 id="thong-tin" class="jpo-section-title title_olympad inflex-center-center font-ringbearer" tabindex="-1"><img src="the-le-cuoc-thi.png" alt="Thể lệ cuộc thi"></h2>
+                                    <h2 id="thong-tin" data-en="Competition rules" class="jpo-section-title title_olympad inflex-center-center font-ringbearer" tabindex="-1"><img src="the-le-cuoc-thi.png" alt="Thể lệ cuộc thi"></h2>
                             </div>
             <div class="rules-callout">
                 <a class="jpo-rules" href="https://drive.google.com/drive/folders/1QvDaSAkrxLODpAQdAOQNBeNtfOADXOfT?usp=sharing" target="_blank" rel="noopener">
                     <span class="jpo-rules-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-                    <span>Xem chi tiết thể lệ JPO 2027</span>
+                    <span data-en="See the full JPO 2027 rules">Xem chi tiết thể lệ JPO 2027</span>
                 </a>
             </div>
             <div class="row">
@@ -569,29 +582,29 @@
                         <div class="pad_flex">
                             <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/icon-4.png" alt="" width="57px"> </span>
                             <div>
-                                <p class="font-weight-bold font-24">Chủ đề 2027</p>
+                                <p class="font-weight-bold font-24" data-en="2027 theme">Chủ đề 2027</p>
                                 <div class="p_top10 font-18">
-                                    <p>Triết học John Locke</p>
+                                    <p data-en="The philosophy of John Locke">Triết học John Locke</p>
                                 </div>
                             </div>
                         </div>
                         <div class="pad_flex">
                             <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/icon-2.png" alt="" width="46px"> </span>
                             <div>
-                                <p class="font-weight-bold font-24">Khu vực</p>
+                                <p class="font-weight-bold font-24" data-en="Region">Khu vực</p>
                                 <div class="p_top10 font-18">
-                                    <p>Việt Nam &amp; Quốc tế</p>
+                                    <p data-en="Vietnam &amp;amp; International">Việt Nam &amp; Quốc tế</p>
                                 </div>
                             </div>
                         </div>
                         <div class="pad_flex">
                             <span><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/icon-1.png" alt=""> </span>
                             <div>
-                                <p class="font-weight-bold font-24">Đối tượng</p>
+                                <p class="font-weight-bold font-24" data-en="Who can enter">Đối tượng</p>
                                 <div class="p_top10 font-18">
-                                    <p>Học sinh đăng ký thi theo đội và tranh tài ở 2 bảng:</p>
-                                    <ul class="jpo-divisions"><li><strong>Bảng Griffin</strong><span>Lớp 4 – 6</span></li><li><strong>Bảng Olympia</strong><span>Lớp 7 – 9</span></li></ul>
-                                    <p class="jpo-note">Mỗi đội gồm 3 thành viên, không bắt buộc học cùng trường hay cùng tuổi; tuổi của các thành viên cần nằm trong độ tuổi của bảng thi đấu.</p>
+                                    <p data-en="Students register as teams and compete in 2 divisions:">Học sinh đăng ký thi theo đội và tranh tài ở 2 bảng:</p>
+                                    <ul class="jpo-divisions" data-en="&lt;li&gt;&lt;strong&gt;Griffin Division&lt;/strong&gt;&lt;span&gt;Grades 4 – 6&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Olympia Division&lt;/strong&gt;&lt;span&gt;Grades 7 – 9&lt;/span&gt;&lt;/li&gt;"><li><strong>Bảng Griffin</strong><span>Lớp 4 – 6</span></li><li><strong>Bảng Olympia</strong><span>Lớp 7 – 9</span></li></ul>
+                                    <p class="jpo-note" data-en="Each team has 3 members, who need not attend the same school or be the same age; every member must fall within the age range of their division.">Mỗi đội gồm 3 thành viên, không bắt buộc học cùng trường hay cùng tuổi; tuổi của các thành viên cần nằm trong độ tuổi của bảng thi đấu.</p>
                                 </div>
                             </div>
                         </div>
@@ -599,41 +612,41 @@
                 </div>
             </div>
             <div class="flex-center-center mgt-60">
-                                    <h2 id="vong-thi" class="jpo-section-title title_olympad inflex-center-center font-ringbearer" tabindex="-1"><img src="cac-vong-thi.png" alt="Các vòng thi"></h2>
+                                    <h2 id="vong-thi" data-en="Competition rounds" class="jpo-section-title title_olympad inflex-center-center font-ringbearer" tabindex="-1"><img src="cac-vong-thi.png" alt="Các vòng thi"></h2>
                             </div>
             <div class="vong">
                 <div class="round_stages">
                     <section class="round_stage" aria-labelledby="jpo-preliminary">
                         <header class="round_heading">
                             <span class="round_icon"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/icon-6.png" alt=""></span>
-                            <h3 class="font-ringbearer" id="jpo-preliminary"><img class="round_label" src="label-vong-so-loai.png" alt="Vòng Sơ loại" width="134" height="22">Knowledge Quest</h3>
+                            <h3 class="font-ringbearer" id="jpo-preliminary" data-en="&lt;span class=&#x27;round_label&#x27;&gt;Preliminary Round&lt;/span&gt;Knowledge Quest"><img class="round_label" src="label-vong-so-loai.png" alt="Vòng Sơ loại" width="134" height="22">Knowledge Quest</h3>
                         </header>
                         <div class="round_text">
-                            <p>Đội làm video <strong>90–180 giây</strong> để trả lời câu hỏi nhận được sau khi đăng ký.</p>
-                            <p><strong>70%</strong> điểm từ ban giám khảo, <strong>30%</strong> từ bình chọn trên fanpage JPO.</p>
-                            <p>Đây là vòng loại trực tiếp. <strong>Tối đa 24 đội xuất sắc nhất của mỗi bảng</strong> sẽ bước tiếp vào Vòng Chung kết.</p>
+                            <p data-en="Each team makes a &lt;strong&gt;90–180 second&lt;/strong&gt; video answering the question it receives after registering.">Đội làm video <strong>90–180 giây</strong> để trả lời câu hỏi nhận được sau khi đăng ký.</p>
+                            <p data-en="&lt;strong&gt;70%&lt;/strong&gt; of the score comes from the judges and &lt;strong&gt;30%&lt;/strong&gt; from votes on the JPO fanpage."><strong>70%</strong> điểm từ ban giám khảo, <strong>30%</strong> từ bình chọn trên fanpage JPO.</p>
+                            <p data-en="This is a knockout round. &lt;strong&gt;Up to 24 top teams in each division&lt;/strong&gt; advance to the Final Round.">Đây là vòng loại trực tiếp. <strong>Tối đa 24 đội xuất sắc nhất của mỗi bảng</strong> sẽ bước tiếp vào Vòng Chung kết.</p>
                         </div>
                     </section>
                     <section class="round_stage" aria-labelledby="jpo-final">
                         <header class="round_heading">
                             <span class="round_icon"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/icon-8.png" alt=""></span>
-                            <h3 class="font-ringbearer" id="jpo-final"><img class="round_label" src="label-vong-chung-ket.png" alt="Vòng Chung kết" width="164" height="27"></h3>
+                            <h3 class="font-ringbearer" id="jpo-final" data-en="&lt;span class=&#x27;round_label&#x27;&gt;Final Round&lt;/span&gt;"><img class="round_label" src="label-vong-chung-ket.png" alt="Vòng Chung kết" width="164" height="27"></h3>
                         </header>
                         <div class="round_text">
-                            <p>Thi trực tiếp tại Trường PTLC Olympia.</p>
+                            <p data-en="Held in person at The Olympia Schools.">Thi trực tiếp tại Trường PTLC Olympia.</p>
                             <div class="round_part">
-                                <h4><span><span class="round_name font-ringbearer">Being Pen</span><span class="round_format">Viết luận đồng đội</span></span><span class="round_weight">40%</span></h4>
-                                <p>Mỗi thành viên có 90 phút để viết bài riêng về chủ đề cả đội chọn từ đề của ban tổ chức. Tiêu chí gồm sáng tạo, logic, độ chính xác ngôn ngữ và phong cách viết.</p>
+                                <h4><span><span class="round_name font-ringbearer">Being Pen</span><span class="round_format" data-en="Team essay writing">Viết luận đồng đội</span></span><span class="round_weight">40%</span></h4>
+                                <p data-en="Each member has 90 minutes to write their own essay on a topic the team chooses from the organizers’ prompts. Essays are judged on creativity, logic, language accuracy and writing style.">Mỗi thành viên có 90 phút để viết bài riêng về chủ đề cả đội chọn từ đề của ban tổ chức. Tiêu chí gồm sáng tạo, logic, độ chính xác ngôn ngữ và phong cách viết.</p>
                             </div>
                             <div class="round_part">
-                                <h4><span><span class="round_name font-ringbearer">Mind’s Goblet</span><span class="round_format">Trắc nghiệm kiến thức</span></span><span class="round_weight">15%</span></h4>
-                                <p>Câu hỏi về triết học John Locke dựa trên tài liệu đọc từ vòng sơ loại.</p>
+                                <h4><span><span class="round_name font-ringbearer">Mind’s Goblet</span><span class="round_format" data-en="Knowledge quiz">Trắc nghiệm kiến thức</span></span><span class="round_weight">15%</span></h4>
+                                <p data-en="Questions on John Locke’s philosophy, based on the reading materials from the Preliminary Round.">Câu hỏi về triết học John Locke dựa trên tài liệu đọc từ vòng sơ loại.</p>
                             </div>
                             <div class="round_part">
-                                <h4><span><span class="round_name font-ringbearer">Ethics Bowl</span><span class="round_format">Luận đàm triết học</span></span><span class="round_weight">45%</span></h4>
-                                <p>Các đội cùng bảng được ghép cặp để luận đàm về các tình huống đạo đức do ban tổ chức cho trước. Mỗi đội thi 3 trận. Trong mỗi trận, hai đội trình bày lập luận về 2 tình huống, mỗi đội một tình huống riêng.</p>
+                                <h4><span><span class="round_name font-ringbearer">Ethics Bowl</span><span class="round_format" data-en="Philosophical dialogue">Luận đàm triết học</span></span><span class="round_weight">45%</span></h4>
+                                <p data-en="Teams in the same division are paired to discuss ethical cases set by the organizers. Each team plays 3 matches. In each match, the two teams argue 2 cases, one case per team.">Các đội cùng bảng được ghép cặp để luận đàm về các tình huống đạo đức do ban tổ chức cho trước. Mỗi đội thi 3 trận. Trong mỗi trận, hai đội trình bày lập luận về 2 tình huống, mỗi đội một tình huống riêng.</p>
                             </div>
-                            <p class="round_note">Tổng điểm ba phần thi quyết định giải chung cuộc của mỗi bảng.</p>
+                            <p class="round_note" data-en="The combined score of the three parts decides the final awards in each division.">Tổng điểm ba phần thi quyết định giải chung cuộc của mỗi bảng.</p>
                         </div>
                     </section>
                     <section class="round_stage" aria-labelledby="jpo-showcase">
@@ -642,46 +655,46 @@
                             <h3 class="font-ringbearer" id="jpo-showcase">Ethics Bowl Showcase</h3>
                         </header>
                         <div class="round_text">
-                            <p>Ban giám khảo chọn <strong>6 thí sinh xuất sắc nhất phần Ethics Bowl ở mỗi bảng</strong>, chia thành 2 đội trình diễn.</p>
-                            <p>Phần này không tính điểm, chỉ để thể hiện kĩ năng và giúp cộng đồng học sinh học hỏi lẫn nhau.</p>
+                            <p data-en="The judges select the &lt;strong&gt;6 best Ethics Bowl contestants in each division&lt;/strong&gt; and form 2 showcase teams.">Ban giám khảo chọn <strong>6 thí sinh xuất sắc nhất phần Ethics Bowl ở mỗi bảng</strong>, chia thành 2 đội trình diễn.</p>
+                            <p data-en="This part is not scored. It lets students show their skills and learn from one another.">Phần này không tính điểm, chỉ để thể hiện kĩ năng và giúp cộng đồng học sinh học hỏi lẫn nhau.</p>
                         </div>
                     </section>
                 </div>
             </div>
             <div class="flex-center-center mgb-20 mgt-30">
-                                    <h2 id="timeline" class="jpo-section-title title_olympad_nobd font-ringbearer" tabindex="-1"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/5_1.png" alt="Timeline cuộc thi"></h2>
+                                    <h2 id="timeline" data-en="Competition timeline" class="jpo-section-title title_olympad_nobd font-ringbearer" tabindex="-1"><img src="https://theolympiaschools.edu.vn/olympia/images/olympad/5_1.png" alt="Timeline cuộc thi"></h2>
                             </div>
             <div class="time_pad">
                 <div class="time_pad_item">
                     <h4 class="registration_dates text_violet font-ringbearer"><time datetime="2026-12-22">22/12/2026</time> – <time datetime="2027-02-15">15/02/2027</time></h4>
-                    <p class="registration_deadlines"><strong>Thời gian đăng ký</strong><br>Đăng ký sớm đến <time datetime="2027-01-25">25/01/2027</time><br>Đăng ký muộn đến <time datetime="2027-02-15">15/02/2027</time></p>
+                    <p class="registration_deadlines" data-en="&lt;strong&gt;Registration period&lt;/strong&gt;&lt;br&gt;Early registration until &lt;time datetime=&#x27;2027-01-25&#x27;&gt;25/01/2027&lt;/time&gt;&lt;br&gt;Late registration until &lt;time datetime=&#x27;2027-02-15&#x27;&gt;15/02/2027&lt;/time&gt;"><strong>Thời gian đăng ký</strong><br>Đăng ký sớm đến <time datetime="2027-01-25">25/01/2027</time><br>Đăng ký muộn đến <time datetime="2027-02-15">15/02/2027</time></p>
                 </div>
                 <div class="time_pad_item">
                     <h4 class="font-34 text_violet font-ringbearer">22/02/2027</h4>
-                    <p>Hạn nộp video Vòng Sơ loại</p>
+                    <p data-en="Preliminary Round video deadline">Hạn nộp video Vòng Sơ loại</p>
                 </div>
                 <div class="time_pad_item">
                     <h4 class="font-34 text_violet font-ringbearer">01–07/03/2027</h4>
-                    <p>Bình chọn video online Vòng Sơ loại</p>
+                    <p data-en="Online voting on Preliminary Round videos">Bình chọn video online Vòng Sơ loại</p>
                 </div>
                 <div class="time_pad_item">
                     <h4 class="font-34 text_violet font-ringbearer">09–14/03/2027</h4>
-                    <p>Công bố kết quả Vòng Sơ loại</p>
+                    <p data-en="Preliminary Round results announced">Công bố kết quả Vòng Sơ loại</p>
                 </div>
                 <div class="time_pad_item">
-                    <h4 class="font-34 text_violet font-ringbearer">Tháng 3–5/2027</h4>
-                    <p>Đào tạo chuyên sâu cho các đội đã xác nhận tham gia Vòng Chung kết JPO</p>
+                    <h4 class="font-34 text_violet font-ringbearer" data-en="Mar–May 2027">Tháng 3–5/2027</h4>
+                    <p data-en="Intensive training for teams confirmed for the JPO Final Round">Đào tạo chuyên sâu cho các đội đã xác nhận tham gia Vòng Chung kết JPO</p>
                 </div>
                 <div class="time_pad_item">
                     <h4 class="font-34 text_violet font-ringbearer">22/05/2027</h4>
-                    <p>Vòng Chung kết JPO</p>
+                    <p data-en="JPO Final Round">Vòng Chung kết JPO</p>
                 </div>
             </div>
         </div>
     </section>
     <section class="olympad_3">
         <div class="flex-center-center mgb-60 mgt-60">
-                            <h2 id="loi-ich" class="jpo-section-title title_olympad inflex-center-center text-uppercase font-ringbearer" tabindex="-1"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/3.png" alt="Học sinh nhận được gì"></h2>
+                            <h2 id="loi-ich" data-en="What do students get?" class="jpo-section-title title_olympad inflex-center-center text-uppercase font-ringbearer" tabindex="-1"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/3.png" alt="Học sinh nhận được gì"></h2>
                     </div>
         <div class="olym_container">
             <div class="olympad_3_relative relative">
@@ -694,82 +707,82 @@
                 </div>
                 <div class="olympad_3_content">
                     <div class="olympad_3_item olympad_3_item_1">
-                        <h5 class="font-600 font-18 text-center">Thử thách kiến thức và sự nhạy bén</h5>
-                        <p>Vận dụng kiến thức về nhiều chủ đề và rèn khả năng ứng biến qua các câu hỏi triết học.</p>
+                        <h5 class="font-600 font-18 text-center" data-en="Test your knowledge and quick thinking">Thử thách kiến thức và sự nhạy bén</h5>
+                        <p data-en="Apply knowledge across many topics and learn to think on your feet through philosophical questions.">Vận dụng kiến thức về nhiều chủ đề và rèn khả năng ứng biến qua các câu hỏi triết học.</p>
                     </div>
                     <div class="olympad_3_item olympad_3_item_2">
-                        <h5 class="font-600 font-18 text-center">Bồi đắp tư duy triết học</h5>
-                        <p>Hình thành nhân sinh quan, thế giới quan và hệ giá trị để định hướng việc học và cuộc sống.</p>
+                        <h5 class="font-600 font-18 text-center" data-en="Grow as a philosophical thinker">Bồi đắp tư duy triết học</h5>
+                        <p data-en="Form your outlook on life, your worldview and your values to guide your learning and your life.">Hình thành nhân sinh quan, thế giới quan và hệ giá trị để định hướng việc học và cuộc sống.</p>
                     </div>
                     <div class="olympad_3_item olympad_3_item_3">
-                        <h5 class="font-600 font-18 text-center">Giải thưởng</h5>
-                        <p>Học bổng và quà tặng.</p>
+                        <h5 class="font-600 font-18 text-center" data-en="Prizes">Giải thưởng</h5>
+                        <p data-en="Scholarships and gifts.">Học bổng và quà tặng.</p>
                     </div>
                     <div class="olympad_3_item olympad_3_item_4">
-                        <h5 class="font-600 font-18 text-center">Trau dồi năng lực ngoại ngữ</h5>
-                        <p>Thực hành tiếng Anh qua các hoạt động học thuật và thảo luận triết học.</p>
+                        <h5 class="font-600 font-18 text-center" data-en="Strengthen your English">Trau dồi năng lực ngoại ngữ</h5>
+                        <p data-en="Practice English through academic activities and philosophical discussion.">Thực hành tiếng Anh qua các hoạt động học thuật và thảo luận triết học.</p>
                     </div>
                     <div class="olympad_3_item olympad_3_item_5">
-                        <h5 class="font-600 font-18 text-center">Rèn luyện và phát triển bản thân</h5>
-                        <p>Rèn kỹ năng làm việc nhóm, tư duy phản biện và khả năng phản tư.</p>
+                        <h5 class="font-600 font-18 text-center" data-en="Grow as a person">Rèn luyện và phát triển bản thân</h5>
+                        <p data-en="Build teamwork, critical thinking and self-reflection.">Rèn kỹ năng làm việc nhóm, tư duy phản biện và khả năng phản tư.</p>
                     </div>
                 </div>
             </div>
             <div class="flex-center-center mgt-60">
-                <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span>Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+                <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span data-en="Register for JPO 2027">Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
             </div>
         </div>
     </section>
     <section class="olympad_4">
         <div class="olym_container">
             <div class="flex-center-center mgb-60 mgt-60">
-                                    <h2 id="giai-thuong" class="jpo-section-title title_olympad inflex-center-center text-uppercase font-ringbearer" tabindex="-1"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/4.png" alt="Giải thưởng"></h2>
+                                    <h2 id="giai-thuong" data-en="Prizes" class="jpo-section-title title_olympad inflex-center-center text-uppercase font-ringbearer" tabindex="-1"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/4.png" alt="Giải thưởng"></h2>
                             </div>
             <div class="award_table relative">
                 <span class="aw_img"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-18.png" alt=""> </span>
                 <table>
                     <thead>
                     <tr>
-                        <th scope="col"><span class="font-600">Giải thưởng</span> </th>
-                        <th scope="col"><span class="font-600">Phần thưởng cho mỗi bảng</span>Áp dụng như nhau cho Bảng Olympia <span class="aw_grade">(lớp 7–9)</span> và Bảng Griffin <span class="aw_grade">(lớp 4–6)</span></th>
+                        <th scope="col" data-en="&lt;span class=&#x27;font-600&#x27;&gt;Award&lt;/span&gt;"><span class="font-600">Giải thưởng</span> </th>
+                        <th scope="col" data-en="&lt;span class=&#x27;font-600&#x27;&gt;Prizes per division&lt;/span&gt;The same for the Olympia Division &lt;span class=&#x27;aw_grade&#x27;&gt;(Grades 7–9)&lt;/span&gt; and the Griffin Division &lt;span class=&#x27;aw_grade&#x27;&gt;(Grades 4–6)&lt;/span&gt;"><span class="font-600">Phần thưởng cho mỗi bảng</span>Áp dụng như nhau cho Bảng Olympia <span class="aw_grade">(lớp 7–9)</span> và Bảng Griffin <span class="aw_grade">(lớp 4–6)</span></th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr>
                         <td>
                             <div class="flex award_1">
-                                <span><img loading="lazy" src="medal-gold.png" alt="Cúp vàng"> </span>
+                                <span><img loading="lazy" src="medal-gold.png" alt="Cúp vàng" data-en-alt="Gold trophy"> </span>
                                 <div>
                                     <p class="font-avo">01</p>
-                                    <p>Giải Nhất</p>
+                                    <p data-en="First Prize">Giải Nhất</p>
                                 </div>
                             </div>
                         </td>
                         <td>
-                            <p class="aw_cash"><strong>15.000.000 VNĐ</strong><span>tiền mặt / đội</span></p>
+                            <p class="aw_cash" data-en="&lt;strong&gt;VND 15,000,000&lt;/strong&gt;&lt;span&gt;cash per team&lt;/span&gt;"><strong>15.000.000 VNĐ</strong><span>tiền mặt / đội</span></p>
                             <ul class="pad_list_circle">
-                                <li>Cúp, huy chương và chứng nhận giải thưởng</li>
-                                <li>Học bổng 20% trại hè tại Trường Phổ thông Liên cấp Olympia cho mỗi thành viên</li>
-                                <li>Quà tặng hiện vật từ Nhà tài trợ</li>
+                                <li data-en="Trophy, medals and award certificates">Cúp, huy chương và chứng nhận giải thưởng</li>
+                                <li data-en="A 20% scholarship to The Olympia Schools summer camp for each member">Học bổng 20% trại hè tại Trường Phổ thông Liên cấp Olympia cho mỗi thành viên</li>
+                                <li data-en="Gifts from sponsors">Quà tặng hiện vật từ Nhà tài trợ</li>
                             </ul>
                         </td>
                     </tr>
                     <tr>
                         <td>
                             <div class="flex award_1">
-                                <span><img loading="lazy" src="medal-silver.png" alt="Huy chương bạc"> </span>
+                                <span><img loading="lazy" src="medal-silver.png" alt="Huy chương bạc" data-en-alt="Silver medal"> </span>
                                 <div>
                                     <p class="font-avo">01</p>
-                                    <p>Giải Nhì</p>
+                                    <p data-en="Second Prize">Giải Nhì</p>
                                 </div>
                             </div>
                         </td>
                         <td>
-                            <p class="aw_cash"><strong>5.000.000 VNĐ</strong><span>tiền mặt / đội</span></p>
+                            <p class="aw_cash" data-en="&lt;strong&gt;VND 5,000,000&lt;/strong&gt;&lt;span&gt;cash per team&lt;/span&gt;"><strong>5.000.000 VNĐ</strong><span>tiền mặt / đội</span></p>
                             <ul class="pad_list_circle">
-                                <li>Huy chương và chứng nhận giải thưởng</li>
-                                <li>Học bổng 20% trại hè tại Trường Phổ thông Liên cấp Olympia cho mỗi thành viên</li>
-                                <li>Quà tặng hiện vật từ Nhà tài trợ</li>
+                                <li data-en="Medals and award certificates">Huy chương và chứng nhận giải thưởng</li>
+                                <li data-en="A 20% scholarship to The Olympia Schools summer camp for each member">Học bổng 20% trại hè tại Trường Phổ thông Liên cấp Olympia cho mỗi thành viên</li>
+                                <li data-en="Gifts from sponsors">Quà tặng hiện vật từ Nhà tài trợ</li>
 
                             </ul>
                         </td>
@@ -777,18 +790,18 @@
                     <tr>
                         <td>
                             <div class="flex award_1">
-                                <span><img loading="lazy" src="medal-bronze.png" alt="Huy chương đồng"> </span>
+                                <span><img loading="lazy" src="medal-bronze.png" alt="Huy chương đồng" data-en-alt="Bronze medal"> </span>
                                 <div>
                                     <p class="font-avo">03</p>
-                                    <p>Giải Ba</p>
+                                    <p data-en="Third Prize">Giải Ba</p>
                                 </div>
                             </div>
                         </td>
                         <td>
                             <ul class="pad_list_circle">
-                                <li>Huy chương và chứng nhận giải thưởng</li>
-                                <li>Học bổng 20% trại hè tại Trường Phổ thông Liên cấp Olympia cho mỗi thành viên</li>
-                                <li>Quà tặng hiện vật từ Nhà tài trợ</li>
+                                <li data-en="Medals and award certificates">Huy chương và chứng nhận giải thưởng</li>
+                                <li data-en="A 20% scholarship to The Olympia Schools summer camp for each member">Học bổng 20% trại hè tại Trường Phổ thông Liên cấp Olympia cho mỗi thành viên</li>
+                                <li data-en="Gifts from sponsors">Quà tặng hiện vật từ Nhà tài trợ</li>
                             </ul>
                         </td>
                     </tr>
@@ -798,20 +811,20 @@
                                 <span><svg class="aw_cert" role="img" aria-label="Chứng nhận" viewBox="0 0 100 100" width="96" height="96"><rect x="8" y="14" width="76" height="58" rx="6" fill="#7b459b"/><rect x="15" y="21" width="62" height="44" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M24 34h44M24 43h34M24 52h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M64 68l-6 24 10-6 8 8 2-24z" fill="#7b459b"/><path d="M84 68l6 24-10-6-6 8-4-24z" fill="#7b459b"/><circle cx="74" cy="64" r="15" fill="#7b459b" stroke="#f6f1e6" stroke-width="4"/><path d="M74 55.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff"/></svg></span>
                                 <div>
                                     <p class="font-avo">20</p>
-                                    <p>Các giải phụ</p>
+                                    <p data-en="Special awards">Các giải phụ</p>
                                 </div>
                             </div>
                         </td>
                         <td>
                             <ul class="pad_list_circle">
-                                <li>Chứng nhận giải thưởng</li>
+                                <li data-en="Award certificate">Chứng nhận giải thưởng</li>
                             </ul>
-                            <p class="aw_note">Dành cho Top 5 đội ở mỗi phần thi: Knowledge Quest, Being Pen, Ethics Bowl và Mind’s Goblet (20 giải mỗi bảng)</p>
+                            <p class="aw_note" data-en="For the top 5 teams in each part: Knowledge Quest, Being Pen, Ethics Bowl and Mind’s Goblet (20 awards per division)">Dành cho Top 5 đội ở mỗi phần thi: Knowledge Quest, Being Pen, Ethics Bowl và Mind’s Goblet (20 giải mỗi bảng)</p>
                         </td>
                     </tr>
                     </tbody>
                 </table>
-                <div class="aw_cta"><a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span>Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+                <div class="aw_cta"><a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span data-en="Register for JPO 2027">Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
             </div>
 
 
@@ -821,49 +834,49 @@
     <section class="olympad_5">
         <div class="olym_container">
             <div class="flex-center-center mgb-60 mgt-60">
-                                    <h2 id="ban-to-chuc" class="jpo-section-title title_olympad inflex-center-center text-uppercase font-ringbearer" tabindex="-1"><img loading="lazy" src="ban-to-chuc.png" alt="Ban tổ chức"></h2>
+                                    <h2 id="ban-to-chuc" data-en="Organizing Committee" class="jpo-section-title title_olympad inflex-center-center text-uppercase font-ringbearer" tabindex="-1"><img loading="lazy" src="ban-to-chuc.png" alt="Ban tổ chức"></h2>
                             </div>
             <div class="olympad_slider relative">
                 <div class="swiper">
                     <div class="swiper-wrapper">
                         <div class="gv_item swiper-slide text-center">
                             <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-36.png" alt=""></div>
-                            <h4 class="">Tiến sĩ Võ Thục Anh​</h4>
-                            <p>Tiến sĩ Ngôn ngữ học Đại học Nottingham​</p>
-                            <p>Trưởng Bộ môn tiếng Anh Trường Olympia​</p>
+                            <h4 class="" data-en="Dr. Võ Thục Anh">Tiến sĩ Võ Thục Anh​</h4>
+                            <p data-en="PhD in Linguistics, University of Nottingham">Tiến sĩ Ngôn ngữ học Đại học Nottingham​</p>
+                            <p data-en="Head of English, The Olympia Schools">Trưởng Bộ môn tiếng Anh Trường Olympia​</p>
                         </div>
                         <div class="gv_item swiper-slide text-center">
                             <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-32.png" alt=""></div>
-                            <h4 class="">Tiến sĩ Nguyễn Chí Hiếu​</h4>
-                            <p>Tiến sĩ Kinh tế, Đại học Stanford​</p>
-                            <p>Thạc sĩ Triết học &amp; Giáo dục, Đại học Columbia​​</p>
+                            <h4 class="" data-en="Dr. Nguyễn Chí Hiếu">Tiến sĩ Nguyễn Chí Hiếu​</h4>
+                            <p data-en="PhD in Economics, Stanford University">Tiến sĩ Kinh tế, Đại học Stanford​</p>
+                            <p data-en="MA in Philosophy &amp;amp; Education, Columbia University">Thạc sĩ Triết học &amp; Giáo dục, Đại học Columbia​​</p>
                             <p>CEO &amp; Co-founder, IEG Global​​</p>
                         </div>
                         <div class="gv_item gv_item_11 swiper-slide text-center">
                             <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/gv.jpg" alt=""></div>
                             <h4 class="">Mr. Đỗ Hoàng Long</h4>
-                            <p>Chuyên gia, cố vấn Tranh biện, Hùng biện (The Debaters, Trường Teen VTV7...). Giám đốc Học thuật &amp; Co-Founder, EdGage Education </p>
-                            <p>Quản lý học thuật &amp; Đồng sáng lập, EdGage Education </p>
+                            <p data-en="Debate and public speaking expert and advisor (The Debaters, Trường Teen VTV7...). Academic Director &amp;amp; Co-Founder, EdGage Education">Chuyên gia, cố vấn Tranh biện, Hùng biện (The Debaters, Trường Teen VTV7...). Giám đốc Học thuật &amp; Co-Founder, EdGage Education </p>
+                            <p data-en="Academic Manager &amp;amp; Co-Founder, EdGage Education">Quản lý học thuật &amp; Đồng sáng lập, EdGage Education </p>
                         </div>
 
                         <div class="gv_item gv_item_11 swiper-slide text-center">
                             <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-441.png" alt=""></div>
                             <h4 class="">Mr. Chu Đức An</h4>
                             <p>CEO &amp; Co-Founder, Moji Debate Academy </p>
-                            <p>Hai lần Quán quân Tranh biện Quốc gia (NSDC, VUDC) </p>
-                            <p>Quán quân The Debaters VTV7 Mùa 1 </p>
+                            <p data-en="Two-time National Debate Champion (NSDC, VUDC)">Hai lần Quán quân Tranh biện Quốc gia (NSDC, VUDC) </p>
+                            <p data-en="Champion, The Debaters VTV7 Season 1">Quán quân The Debaters VTV7 Mùa 1 </p>
                         </div>
                         <div class="gv_item gv_item_11 swiper-slide text-center">
                             <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/thuc-uyen.png" alt=""></div>
                             <h4 class="">Ms. Tôn Nguyễn Minh Uyên​</h4>
-                            <p>Trợ lý giám đốc sản xuất, tổng đạo diễn các chương trình truyền hình giáo dục (The Debaters, Trường Teen VTV7...)​​</p>
-                            <p>Trợ lý Giám đốc điều hành PTLC Olympia​​</p>
+                            <p data-en="Assistant to the executive producer and general director of educational TV shows (The Debaters, Trường Teen VTV7...)">Trợ lý giám đốc sản xuất, tổng đạo diễn các chương trình truyền hình giáo dục (The Debaters, Trường Teen VTV7...)​​</p>
+                            <p data-en="Assistant to the CEO, The Olympia Schools">Trợ lý Giám đốc điều hành PTLC Olympia​​</p>
                         </div>
                         <div class="gv_item gv_item_11 swiper-slide text-center">
                             <div class="gv_avata"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/hoai-thi.png" alt=""></div>
                             <h4 class="">Ms. Phạm Thị Hoài Thu​</h4>
-                            <p>Thạc sĩ Ngôn ngữ Anh - Đại học Ngoại ngữ, Đại học Quốc gia Hà Nội​​</p>
-                            <p>Trợ lý Giám đốc điều hành PTLC Olympia​​</p>
+                            <p data-en="MA in English Linguistics, University of Languages and International Studies, VNU Hanoi">Thạc sĩ Ngôn ngữ Anh - Đại học Ngoại ngữ, Đại học Quốc gia Hà Nội​​</p>
+                            <p data-en="Assistant to the CEO, The Olympia Schools">Trợ lý Giám đốc điều hành PTLC Olympia​​</p>
                         </div>
                     </div>
                 </div>
@@ -887,11 +900,11 @@
                 </div>
                 <div class="col-md-5">
                     <div class="pad_6_content relative">
-                        <div class="font-500 font-italic text-justify font-18 line-15">
+                        <div class="font-500 font-italic text-justify font-18 line-15" data-en="More than an English-language arena for young philosophers with deep and humane themes, the Junior Philosophy Olympiad (JPO) gives students the chance to sharpen critical thinking, self-reflection and research skills, and to form a lasting, humane outlook as global citizens, on topics that are close to their lives yet reach into the depths of knowledge, the self and ethics. It helps students develop their own outlook and values on a lifelong journey of learning and growth.">
                             Không chỉ là sân chơi ngoại ngữ dành cho các nhà triết học nhí với chủ đề sâu sắc và nhân văn, Cuộc thi Junior Philosophy Olympiad (JPO) còn là cơ hội để học sinh trau dồi tư duy phản biện, năng lực phản tư, khả năng nghiên cứu, đồng thời hình thành nhân sinh quan bền vững và nhân văn của một công dân toàn cầu về những chủ đề vừa gần gũi với các bạn học sinh, vừa chạm đến chiều sâu của tri thức, bản ngã và đạo đức. Điều này giúp các học sinh phát triển nhân sinh quan và hệ giá trị của bản thân trong hành trình học tập trọn đời và phát triển bản thân.​
                         </div>
                         <div class="flex-center-center mgt-60">
-                            <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span>Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+                            <a class="jpo-cta" href="https://forms.gle/wrKP1PEw4HW5oWV46" target="_blank" rel="noopener"><span data-en="Register for JPO 2027">Đăng ký tham dự JPO 2027</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
                         </div>
                         <div class="pad_6_abs">
                             <span><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-27.png" alt=""> </span>
@@ -906,7 +919,7 @@
             <div class="ntt">
                 <div class="col-md-12 lgo_flex mgb-30">
                     <div class="lgo">
-                        <div class="font-25 font-500 mgb-20">Đơn vị tổ chức</div>
+                        <div class="font-25 font-500 mgb-20" data-en="Organized by">Đơn vị tổ chức</div>
                         <div class="organ_logo"><a href="https://theolympiaschools.edu.vn/" title="" target="_blank"><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/logo-1.png" alt=""></a></div>
                     </div>
 
@@ -949,7 +962,7 @@
 
             </div>
             <div class="tt6">
-                <div class="font-25 font-500 mgb-20">Liên hệ</div>
+                <div class="font-25 font-500 mgb-20" data-en="Contact">Liên hệ</div>
                 <ul>
                     <li class="mgb-10"><a href="https://www.facebook.com/juniorphilosophyolympiad/" title="" class="text-white" target="_blank">Fanpage: Junior Philosophy Olympiad</a></li>
                     <li><img loading="lazy" src="https://theolympiaschools.edu.vn/olympia/images/olympad/img-38.png" alt="" class="mgr-5"><a href="mailto:jpo@theolympiaschools.edu.vn" title="" class="text-white">jpo@theolympiaschools.edu.vn</a> </li>
@@ -958,6 +971,30 @@
         </div>
     </section>
 </main>
+<script>
+(function () {
+    var d = document, h = d.documentElement, viTitle = d.title;
+    function setLang(l) {
+        h.lang = l;
+        d.querySelectorAll('[data-en]').forEach(function (e) {
+            if (e.dataset.vi == null) e.dataset.vi = e.innerHTML;
+            e.innerHTML = l === 'en' ? e.dataset.en : e.dataset.vi;
+        });
+        d.querySelectorAll('[data-en-alt]').forEach(function (e) {
+            if (e.dataset.viAlt == null) e.dataset.viAlt = e.alt;
+            e.alt = l === 'en' ? e.dataset.enAlt : e.dataset.viAlt;
+        });
+        d.title = l === 'en' ? 'Junior Philosophy Olympiad | The Olympia Schools' : viTitle;
+        try { localStorage.jpoLang = l; } catch (err) {}
+    }
+    var l = new URLSearchParams(location.search).get('lang');
+    if (!l) try { l = localStorage.jpoLang; } catch (err) {}
+    if (l === 'en') setLang('en');
+    d.querySelectorAll('.lang-toggle').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(h.lang === 'en' ? 'vi' : 'en'); });
+    });
+})();
+</script>
 <div id="footer" class="">
             <div class="footer">
                 <div class="container">
