@@ -137,19 +137,24 @@ html[lang=en] #jpo-final .round_label{margin:0;font-size:22px;color:inherit}
 .olympad_2_1>.pad_flex:last-child{border-bottom:0}
 @media (min-width:992px){
     .olympad_2_1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-    .olympad_2_1>.pad_flex:not(:last-child){padding-top:0;border-bottom:0}
-    .olympad_2_1>.pad_flex:last-child{grid-column:1/-1;padding-bottom:0;border-top:1px solid rgba(111,44,144,.16)}
+    .olympad_2_1>.pad_flex:nth-child(-n+2){padding-top:0;border-bottom:0}
+    .olympad_2_1>.pad_flex:nth-child(n+3){grid-column:1/-1;border-top:1px solid rgba(111,44,144,.16);border-bottom:0}
+    .olympad_2_1>.pad_flex:last-child{padding-bottom:0}
 }
 @media (max-width:991px){.olympad_2_1>.pad_flex:nth-child(n+2){padding-block:16px}}
 .olympad_2_1 .pad_flex>span{flex:0 0 64px;max-width:64px;margin-right:24px;padding-top:4px}
-.olympad_2_1 .pad_flex>span img{max-width:52px;height:auto;filter:brightness(0) saturate(100%) invert(20%) sepia(43%) saturate(2949%) hue-rotate(262deg) brightness(88%) contrast(92%)}
+.olympad_2_1 .pad_flex>span img,.olympad_2_1 .pad_flex>span svg{max-width:52px;height:auto}
+.olympad_2_1 .pad_flex>span img{filter:brightness(0) saturate(100%) invert(20%) sepia(43%) saturate(2949%) hue-rotate(262deg) brightness(88%) contrast(92%)}
+.olympad_2_1 .pad_flex>span svg{color:#6f2c90}
 .olympad_2_1 .font-24{color:#2a1638;line-height:1.2;margin:0}
 .olympad_2_1 .p_top10{color:#3b2c47;line-height:1.6}
 .olympad_2_1 .p_top10 p{margin-top:8px}
-.jpo-divisions{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 4px;padding:0;list-style:none}
-.jpo-divisions li{display:flex;flex-direction:column;gap:2px;padding:10px 18px;border:1px solid rgba(111,44,144,.28);border-radius:14px;background:rgba(255,255,255,.55)}
-.jpo-divisions strong{color:#6f2c90;font-weight:700;font-size:18px}
-.jpo-divisions span{font-size:15px;color:#3b2c47}
+.jpo-divisions,.jpo-fees{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 4px;padding:0;list-style:none}
+.jpo-divisions li,.jpo-fees li{display:flex;flex-direction:column;gap:2px;padding:10px 18px;border:1px solid rgba(111,44,144,.28);border-radius:14px;background:rgba(255,255,255,.55)}
+.jpo-divisions strong,.jpo-fees strong{color:#6f2c90;font-weight:700;font-size:18px}
+.jpo-divisions span,.jpo-fees span{font-size:15px;color:#3b2c47}
+.jpo-fees li{flex:1 1 220px}
+.jpo-fees span{font-size:14px;font-weight:600;color:#4a3a57}
 .olympad_2_1 .jpo-note{margin-top:14px;font-size:16px;color:#4a3a57}
 .rules-callout{display:flex;justify-content:center;margin-bottom:32px}
 .jpo-rules{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:12px 20px 12px 12px;border-radius:999px;background:#f4cd2a;color:#4a1872;font-size:clamp(16px,2vw,21px);font-weight:700;line-height:1.2;text-decoration:none;box-shadow:0 10px 24px -8px rgba(74,24,110,.45)}
@@ -159,10 +164,13 @@ html[lang=en] #jpo-final .round_label{margin:0;font-size:22px;color:inherit}
 .hero_rules{display:inline-flex;align-items:center;min-height:44px;color:#4a1872;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:575px){
     .olympad_2_1 .pad_flex>span{flex:0 0 40px;max-width:40px;margin-right:14px}
-    .olympad_2_1 .pad_flex>span img{max-width:36px}
+    .olympad_2_1 .pad_flex>span img,.olympad_2_1 .pad_flex>span svg{max-width:36px}
     .jpo-divisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .jpo-divisions li{padding:8px 6px}
     .jpo-divisions strong{font-size:clamp(14px,4vw,17px);white-space:nowrap}
+    .jpo-fees{gap:8px}
+    .jpo-fees li{flex-basis:100%;padding:10px 14px}
+    .jpo-fees strong{font-size:17px}
 }
 .award_1 .aw_cert{display:block;width:100%;max-width:96px;height:auto;margin:0 auto}
 .aw_note{margin:10px 0 0 22px;font-size:15px;line-height:1.5;color:#6b5a78;font-style:italic}
@@ -613,6 +621,17 @@ html[lang=en] #jpo-final .round_label{margin:0;font-size:22px;color:inherit}
                                 </div>
                             </div>
                         </div>
+                        <div class="pad_flex">
+                            <span><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="currentColor"><path d="M8 12a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v4H8v-4Zm0 8h32v16a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V20Zm20 6a3 3 0 1 0 0 6h8v-6h-8Zm1.5 4.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg></span>
+                            <div>
+                                <p class="font-weight-bold font-24" data-en="Participation fees">Lệ phí tham dự</p>
+                                <div class="p_top10 font-18">
+                                    <p data-en="Registration and the Selection Round are free. Fees apply only to teams selected for the Final Round:">Đăng ký và thi Vòng Sơ loại hoàn toàn miễn phí. Lệ phí chỉ áp dụng khi đội được chọn vào Vòng Chung kết:</p>
+                                    <ul class="jpo-fees" data-en="&lt;li&gt;&lt;span&gt;Selection Round&lt;/span&gt;&lt;strong&gt;Free&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Final Round (upon selection)&lt;/span&gt;&lt;strong&gt;590,000 VND / contestant&lt;/strong&gt;&lt;/li&gt;"><li><span>Vòng Sơ loại</span><strong>Miễn phí</strong></li><li><span>Vòng Chung kết (khi được chọn)</span><strong>590.000 VNĐ / thí sinh</strong></li></ul>
+                                    <p class="jpo-note" data-en="Includes exclusive workshops, lunch, and an afternoon snack during the Final Round. Confirmation &amp;amp; payment deadline: &lt;strong&gt;16 Mar 2027&lt;/strong&gt; (late payments accepted until &lt;strong&gt;23 Mar 2027&lt;/strong&gt;; instructions sent via email to selected teams).">Đã bao gồm các workshop chuyên sâu, bữa trưa và tiệc nhẹ buổi chiều trong ngày Chung kết. Hạn xác nhận &amp; đóng phí: <strong>16/03/2027</strong> (nộp muộn đến hết <strong>23/03/2027</strong>; hướng dẫn thanh toán được gửi qua email tới các đội được chọn).</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -630,6 +649,7 @@ html[lang=en] #jpo-final .round_label{margin:0;font-size:22px;color:inherit}
                             <p data-en="Each team makes a &lt;strong&gt;90–180 second&lt;/strong&gt; video answering the question it receives after registering.">Đội làm video <strong>90–180 giây</strong> để trả lời câu hỏi nhận được sau khi đăng ký.</p>
                             <p data-en="&lt;strong&gt;70%&lt;/strong&gt; of the score comes from the judges and &lt;strong&gt;30%&lt;/strong&gt; from votes on the JPO Facebook page."><strong>70%</strong> điểm từ ban giám khảo, <strong>30%</strong> từ bình chọn trên fanpage JPO.</p>
                             <p data-en="This is a knockout round. &lt;strong&gt;Up to 24 top teams in each division&lt;/strong&gt; advance to the Final Round.">Đây là vòng loại trực tiếp. <strong>Tối đa 24 đội xuất sắc nhất của mỗi bảng</strong> sẽ bước tiếp vào Vòng Chung kết.</p>
+                            <p data-en="&lt;strong&gt;No entry fee&lt;/strong&gt; for the Selection Round."><strong>Miễn phí</strong> tham dự Vòng Sơ loại.</p>
                         </div>
                     </section>
                     <section class="round_stage" aria-labelledby="jpo-final">
@@ -638,7 +658,7 @@ html[lang=en] #jpo-final .round_label{margin:0;font-size:22px;color:inherit}
                             <h3 class="font-ringbearer" id="jpo-final" data-en="&lt;span class=&#x27;round_label&#x27;&gt;Final Round&lt;/span&gt;"><img class="round_label" src="label-vong-chung-ket.png" alt="Vòng Chung kết" width="164" height="27"></h3>
                         </header>
                         <div class="round_text">
-                            <p data-en="Held in person at The Olympia Schools.">Thi trực tiếp tại Trường PTLC Olympia.</p>
+                            <p data-en="Held in person at The Olympia Schools. Fee upon selection: &lt;strong&gt;590,000 VND/contestant&lt;/strong&gt;.">Thi trực tiếp tại Trường PTLC Olympia. Lệ phí khi được chọn: <strong>590.000 VNĐ/thí sinh</strong>.</p>
                             <div class="round_part">
                                 <h4><span><span class="round_name font-ringbearer">Being Pen</span><span class="round_format" data-en="Team essay writing">Viết luận đồng đội</span></span><span class="round_weight">40%</span></h4>
                                 <p data-en="Each member has 90 minutes to write their own essay on a topic the team chooses from the organizers’ prompts. Essays are judged on creativity, logic, language accuracy and writing style.">Mỗi thành viên có 90 phút để viết bài riêng về chủ đề cả đội chọn từ đề của ban tổ chức. Tiêu chí gồm sáng tạo, logic, độ chính xác ngôn ngữ và phong cách viết.</p>
