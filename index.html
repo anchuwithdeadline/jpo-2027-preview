@@ -143,6 +143,7 @@ html[lang=en] #jpo-final .round_label{margin:0;font-size:22px;color:inherit}
 }
 @media (max-width:991px){.olympad_2_1>.pad_flex:nth-child(n+2){padding-block:16px}}
 .olympad_2_1 .pad_flex>span{flex:0 0 64px;max-width:64px;margin-right:24px;padding-top:4px}
+.olympad_2_1 .pad_flex>div{flex:1;min-width:0}
 .olympad_2_1 .pad_flex>span img,.olympad_2_1 .pad_flex>span svg{max-width:52px;height:auto}
 .olympad_2_1 .pad_flex>span img{filter:brightness(0) saturate(100%) invert(20%) sepia(43%) saturate(2949%) hue-rotate(262deg) brightness(88%) contrast(92%)}
 .olympad_2_1 .pad_flex>span svg{color:#6f2c90}
@@ -152,9 +153,14 @@ html[lang=en] #jpo-final .round_label{margin:0;font-size:22px;color:inherit}
 .jpo-divisions,.jpo-fees{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 4px;padding:0;list-style:none}
 .jpo-divisions li,.jpo-fees li{display:flex;flex-direction:column;gap:2px;padding:10px 18px;border:1px solid rgba(111,44,144,.28);border-radius:14px;background:rgba(255,255,255,.55)}
 .jpo-divisions strong,.jpo-fees strong{color:#6f2c90;font-weight:700;font-size:18px}
-.jpo-divisions span,.jpo-fees span{font-size:15px;color:#3b2c47}
-.jpo-fees li{flex:1 1 220px}
-.jpo-fees span{font-size:14px;font-weight:600;color:#4a3a57}
+.jpo-divisions span{font-size:15px;color:#3b2c47}
+.jpo-fees{margin-bottom:0}
+.jpo-fees li{gap:3px;padding:12px 18px}
+.jpo-fees li:first-child{flex:0 0 auto}
+.jpo-fees li:last-child{flex:1 1 320px}
+.jpo-fees strong{font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.jpo-fees .jpo-fee-round{font-size:15px;font-weight:600;color:#2a1638;line-height:1.3}
+.jpo-fees .jpo-fee-sub{font-size:14.5px;font-weight:400;color:#4a3a57;line-height:1.45;margin-top:2px;text-wrap:pretty}
 .olympad_2_1 .jpo-note{margin-top:14px;font-size:16px;color:#4a3a57}
 .rules-callout{display:flex;justify-content:center;margin-bottom:32px}
 .rules-callout-bottom{margin:0;padding-bottom:140px}
@@ -170,8 +176,8 @@ html[lang=en] #jpo-final .round_label{margin:0;font-size:22px;color:inherit}
     .jpo-divisions li{padding:8px 6px}
     .jpo-divisions strong{font-size:clamp(14px,4vw,17px);white-space:nowrap}
     .jpo-fees{gap:8px}
-    .jpo-fees li{flex-basis:100%;padding:10px 14px}
-    .jpo-fees strong{font-size:17px}
+    .jpo-fees li,.jpo-fees li:first-child,.jpo-fees li:last-child{flex:1 1 100%;padding:11px 14px}
+    .jpo-fees strong{font-size:18px}
 }
 .award_1 .aw_cert{display:block;width:100%;max-width:96px;height:auto;margin:0 auto}
 .aw_note{margin:10px 0 0 22px;font-size:15px;line-height:1.5;color:#6b5a78;font-style:italic}
@@ -627,9 +633,8 @@ html[lang=en] #jpo-final .round_label{margin:0;font-size:22px;color:inherit}
                             <div>
                                 <p class="font-weight-bold font-24" data-en="Participation fees">Lệ phí tham dự</p>
                                 <div class="p_top10 font-18">
-                                    <p data-en="Registration and the Selection Round are free. Fees apply only to teams selected for the Final Round:">Đăng ký và thi Vòng Sơ loại hoàn toàn miễn phí. Lệ phí chỉ áp dụng khi đội được chọn vào Vòng Chung kết:</p>
-                                    <ul class="jpo-fees" data-en="&lt;li&gt;&lt;span&gt;Selection Round&lt;/span&gt;&lt;strong&gt;Free&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Final Round (upon selection)&lt;/span&gt;&lt;strong&gt;590,000 VND / contestant&lt;/strong&gt;&lt;/li&gt;"><li><span>Vòng Sơ loại</span><strong>Miễn phí</strong></li><li><span>Vòng Chung kết (khi được chọn)</span><strong>590.000 VNĐ / thí sinh</strong></li></ul>
-                                    <p class="jpo-note" data-en="Includes exclusive workshops, lunch, and an afternoon snack during the Final Round.">Đã bao gồm các workshop chuyên sâu, bữa trưa và tiệc nhẹ buổi chiều trong Vòng Chung kết.</p>
+                                    <p data-en="Fees apply only when a team is selected for the Final Round:">Lệ phí chỉ áp dụng khi đội được chọn vào Vòng Chung kết:</p>
+                                    <ul class="jpo-fees" data-en="&lt;li&gt;&lt;span class=&#x27;jpo-fee-round&#x27;&gt;Selection Round&lt;/span&gt;&lt;strong&gt;Free&lt;/strong&gt;&lt;span class=&#x27;jpo-fee-sub&#x27;&gt;Registration &amp;amp; online entry&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span class=&#x27;jpo-fee-round&#x27;&gt;Final Round (upon selection)&lt;/span&gt;&lt;strong&gt;590,000 VND / contestant&lt;/strong&gt;&lt;span class=&#x27;jpo-fee-sub&#x27;&gt;Includes exclusive workshops, lunch &amp;amp; afternoon snack&lt;/span&gt;&lt;/li&gt;"><li><span class="jpo-fee-round">Vòng Sơ loại</span><strong>Miễn phí</strong><span class="jpo-fee-sub">Đăng ký &amp; thi trực tuyến</span></li><li><span class="jpo-fee-round">Vòng Chung kết (khi được chọn)</span><strong>590.000 VNĐ / thí sinh</strong><span class="jpo-fee-sub">Gồm workshop chuyên sâu, bữa trưa &amp; tiệc nhẹ buổi chiều</span></li></ul>
                                 </div>
                             </div>
                         </div>
